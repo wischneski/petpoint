@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   other: {
     'geo.region': 'BR-SC',
     'geo.placename': 'Morro da Fumaça',
-    'geo.position': '-28.6489;-49.2069',
+    'geo.position': '-28.6525571;-49.205784',
   },
 };
 
@@ -132,8 +132,8 @@ const structuredData = {
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: '-28.6489',
-        longitude: '-49.2069',
+        latitude: '-28.6525571',
+        longitude: '-49.205784',
       },
       openingHoursSpecification: [
         {
@@ -155,7 +155,7 @@ const structuredData = {
         { '@id': 'https://www.meupetpoint.com.br/#larissa' },
       ],
       sameAs: ['https://instagram.com/petpointanimal'],
-      hasMap: 'https://maps.google.com/?q=-28.6489,-49.2069',
+      hasMap: 'https://www.google.com/maps/place/Pet+Point+Animal+%7C+Centro+Veterin%C3%A1rio+e+Petshop/@-28.6525571,-49.205784,17z/data=!4m14!1m7!3m6!1s0x95217b5243722259:0xd062d15b9cbcb65d!2sPet+Point+Animal+%7C+Centro+Veterin%C3%A1rio+e+Petshop!8m2!3d-28.6525571!4d-49.205784!16s%2Fg%2F11cm1jjl3n!3m5!1s0x95217b5243722259:0xd062d15b9cbcb65d!8m2!3d-28.6525571!4d-49.205784!16s%2Fg%2F11cm1jjl3n',
       dateModified: '2026-06-01',
     },
 

@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     other: {
       'geo.region': 'BR-SC',
       'geo.placename': 'Morro da Fumaça',
-      'geo.position': '-28.6489;-49.2069',
+      'geo.position': '-28.6525571;-49.205784',
     },
   };
 }
