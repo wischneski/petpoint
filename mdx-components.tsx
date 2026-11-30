@@ -8,7 +8,7 @@
  *
  * Estilo editorial premium (newsletter): âncoras em headings, callouts,
  * divisores decorativos e tabelas com scroll. Os headings recebem `id`
- * automaticamente via rehype-slug (configurado em next.config.ts).
+ * automaticamente via rehype-slug (configurado em next.config.mjs).
  *
  * Referência: https://nextjs.org/docs/app/building-your-application/configuring/mdx#using-custom-styles-and-components
  */
