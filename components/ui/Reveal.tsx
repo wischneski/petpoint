@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FC, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 interface RevealProps {
   children: ReactNode;
@@ -8,47 +8,34 @@ interface RevealProps {
   delay?: number;
 }
 
-export const Reveal: FC<RevealProps> = ({ children, width = '100%', delay = 0 }) => {
-  const prefersReducedMotion = typeof window !== 'undefined'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const [isVisible, setIsVisible] = useState(prefersReducedMotion);
+export function Reveal({ children, width = '100%', delay = 0 }: RevealProps) {
+  const [animate, setAnimate] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window)
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    );
+    let initialObservation = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        // Leave content already in view in place during hydration.
+        if (!initialObservation) setAnimate(true);
+        observer.disconnect();
+      }
+      initialObservation = false;
+    }, { rootMargin: '0px 0px -48px 0px' });
 
-    if (ref.current) observer.observe(ref.current);
-
-    return () => {
-      if (ref.current) observer.unobserve(ref.current);
-    };
-  }, [prefersReducedMotion]);
-
-  if (prefersReducedMotion) {
-    return <div style={{ width }}>{children}</div>;
-  }
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div ref={ref} style={{ width, position: 'relative', zIndex: isVisible ? 1 : 0 }}>
-      <div
-        className={`transform transition-all duration-1000 ease-out ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-        }`}
-        style={{ transitionDelay: `${delay}ms` }}
-      >
+    <div ref={ref} className="relative z-1" style={{ width }}>
+      <div className={animate ? 'reveal-enter' : undefined} style={{ animationDelay: `${delay}ms` }}>
         {children}
       </div>
     </div>
   );
-};
+}

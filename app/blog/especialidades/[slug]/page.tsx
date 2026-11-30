@@ -10,6 +10,8 @@ interface Props {
 
 /* ── Static generation ──────────────────────────────────────────────────── */
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllSpecialtySlugs();
 }
@@ -69,12 +71,6 @@ const authorMap = {
     role: 'Médico Veterinário — Oncologia e Cirurgia',
     crmv: 'CRMV-SC 8434',
     id: 'https://www.meupetpoint.com.br/#vinicius',
-  },
-  nathalia: {
-    name: 'Dra. Nathalia',
-    role: 'Médica Veterinária — Clínica Geral e Anestesia',
-    crmv: 'CRMV-SC 14519',
-    id: 'https://www.meupetpoint.com.br/#nathalia',
   },
   larissa: {
     name: 'Dra. Larissa Wischneski',

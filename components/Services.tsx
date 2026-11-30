@@ -56,7 +56,7 @@ export default function Services() {
                     <h3 className="text-3xl font-serif font-medium mb-4">
                       {service.title}
                     </h3>
-                    <p className="text-gray-300 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 leading-relaxed">
+                    <p className="text-gray-300 mb-8 leading-relaxed">
                       {service.description}
                     </p>
 

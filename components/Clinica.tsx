@@ -68,7 +68,7 @@ function Clinica() {
               </div>
 
               <div className="absolute -bottom-4 -right-4 w-40 h-28 rounded-2xl overflow-hidden border-2 border-white shadow-xl hidden md:block">
-                <img src="/images/clinica/consulta.webp" alt="Consulta veterinária" width={360} height={240} loading="lazy" className="w-full h-full object-cover" />
+                <img src="/images/clinica/clinica-geral.webp" alt="Consulta veterinária" width={1200} height={801} loading="lazy" className="w-full h-full object-cover" />
               </div>
             </div>
           </Reveal>
@@ -126,14 +126,14 @@ function Clinica() {
                   <div className="absolute inset-0 bg-linear-to-t from-brand-900 via-brand-900/50 to-transparent z-30" style={{ opacity: isRevealed ? 0.6 : 0.8, transition: 'opacity 0.5s ease' }} />
 
                   <div className="absolute bottom-0 left-0 w-full p-6 z-40" style={{ transform: isRevealed ? 'translateY(0)' : 'translateY(6px)', transition: 'transform 0.5s ease' }}>
-                    <span className="inline-block px-2 py-1 mb-3 text-[10px] font-bold tracking-widest uppercase bg-accent-500 text-white rounded" style={{ opacity: isRevealed ? 1 : 0, transition: 'opacity 0.3s ease 0.07s' }}>
+                    <span className="inline-block px-2 py-1 mb-3 text-[10px] font-bold tracking-widest uppercase bg-accent-500 text-white rounded">
                       {item.sub}
                     </span>
                     <h3 className="text-xl text-white font-serif mb-1.5 leading-tight">{item.title}</h3>
-                    <p className="text-white/60 text-xs leading-relaxed" style={{ opacity: isRevealed ? 1 : 0, transition: 'opacity 0.5s ease 0.1s' }}>
+                    <p className="text-white/80 text-xs leading-relaxed">
                       {item.desc}
                     </p>
-                    <span className="inline-flex items-center gap-1.5 mt-3 text-accent-300 text-[10px] font-bold uppercase tracking-widest" style={{ opacity: isRevealed ? 1 : 0, transition: 'opacity 0.5s ease 0.15s' }}>
+                    <span className="inline-flex items-center gap-1.5 mt-3 text-accent-300 text-[10px] font-bold uppercase tracking-widest">
                       Ler mais <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>

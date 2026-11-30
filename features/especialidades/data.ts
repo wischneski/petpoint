@@ -20,7 +20,7 @@ export interface Specialty {
   category: string;
   image: string;
   heroAlt: string;
-  author: 'vinicius' | 'nathalia' | 'larissa' | 'equipe';
+  author: 'vinicius' | 'larissa' | 'equipe';
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
@@ -41,7 +41,7 @@ export const specialties: Specialty[] = [
     category: 'Prevenção',
     image: '/images/clinica/clinica-geral.webp',
     heroAlt: 'Consulta veterinária de rotina na PetPoint em Morro da Fumaça',
-    author: 'nathalia',
+    author: 'equipe',
     metaTitle: 'Clínica Geral Veterinária em Morro da Fumaça | PetPoint',
     metaDescription:
       'Consultas de rotina, check-ups preventivos e diagnóstico clínico completo para cães e gatos em Morro da Fumaça/SC. Atendimento com hora marcada na PetPoint.',
@@ -68,7 +68,7 @@ export const specialties: Specialty[] = [
       'É hora de atualizar as vacinas ou vermifugação',
     ],
     howWeDoIt:
-      'Na PetPoint, a consulta de clínica geral começa com uma conversa. A Dra. Nathalia pergunta sobre a rotina do pet, a alimentação, o comportamento em casa e qualquer mudança que o tutor tenha notado. Depois vem o exame físico completo, onde cada sistema do corpo é avaliado. Se algo indicar necessidade de exame complementar, ele é solicitado na mesma consulta. O tutor sai com um diagnóstico claro e um plano de ação.',
+      'Na PetPoint, a consulta de clínica geral começa com uma conversa. A equipe veterinária pergunta sobre a rotina do pet, a alimentação, o comportamento em casa e qualquer mudança que o tutor tenha notado. Depois vem o exame físico completo, onde cada sistema do corpo é avaliado. Se algo indicar necessidade de exame complementar, ele é solicitado na mesma consulta. O tutor sai com um diagnóstico claro e um plano de ação.',
     faqs: [
       {
         question: 'Com que frequência o pet precisa ir ao veterinário?',
@@ -221,7 +221,7 @@ export const specialties: Specialty[] = [
     category: 'Prevenção',
     image: '/images/clinica/vacinacao.webp',
     heroAlt: 'Vacinação de cães e gatos na PetPoint em Morro da Fumaça',
-    author: 'nathalia',
+    author: 'equipe',
     metaTitle: 'Vacinação para Cães e Gatos em Morro da Fumaça/SC | PetPoint',
     metaDescription:
       'Calendário vacinal completo para pets em Morro da Fumaça/SC. Vacinas importadas e nacionais para cães e gatos com orientação veterinária. Agende na PetPoint.',

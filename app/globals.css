@@ -120,6 +120,20 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes reveal-slide-up {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-enter {
+    animation-name: reveal-slide-up;
+    animation-duration: 450ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+  }
+}
+
 /* ─────────────────────────────────────────────
    content-visibility: auto — skip layout/paint for off-screen sections
    ───────────────────────────────────────────── */

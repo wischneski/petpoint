@@ -42,11 +42,15 @@ const CONTENT_REGISTRY: Record<string, ComponentType> = {
   'vacinas-obrigatorias-filhotes': VacinasObrigatoriasFilhotesContent,
 };
 
+const SITE_URL = 'https://www.meupetpoint.com.br';
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 /* ── Static generation ──────────────────────────────────────────────────── */
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -59,12 +63,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  const canonicalUrl = `https://www.meupetpoint.com.br/blog/${post.slug}`;
+  const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const profile = getAuthorProfile(post.author);
+  const authorUrl = profile ? `${SITE_URL}/#${profile.anchor}` : undefined;
 
   return {
-    metadataBase: new URL('https://www.meupetpoint.com.br'),
+    metadataBase: new URL(SITE_URL),
     title: `${post.title} | Blog PetPoint`,
     description: post.excerpt,
+    authors: [{ name: post.author, url: authorUrl }],
     alternates: { canonical: canonicalUrl },
     openGraph: {
       title: post.title,
@@ -73,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: post.coverImage, width: 1200, height: 900, alt: post.title }],
       type: 'article',
       publishedTime: post.date,
-      authors: [post.author],
+      authors: authorUrl ? [authorUrl] : undefined,
       tags: post.tags,
       locale: 'pt_BR',
       siteName: 'PetPoint',
@@ -95,8 +102,9 @@ export default async function BlogPostPage({ params }: Props) {
   const Content = CONTENT_REGISTRY[slug];
   if (!post || !post.published || !Content) notFound();
 
-  const canonicalUrl = `https://www.meupetpoint.com.br/blog/${post.slug}`;
+  const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
   const authorProfile = getAuthorProfile(post.author);
+  const authorUrl = authorProfile ? `${SITE_URL}/#${authorProfile.anchor}` : undefined;
   const articlePlainText = `${post.title}\n\n${markdownToPlainText(post.content)}`;
   const formattedDate = new Date(post.date).toLocaleDateString('pt-BR', {
     day: '2-digit',
@@ -125,7 +133,12 @@ export default async function BlogPostPage({ params }: Props) {
         datePublished: post.date,
         dateModified: post.date,
         inLanguage: 'pt-BR',
-        author: { '@type': 'Person', name: post.author },
+        author: {
+          '@type': 'Person',
+          '@id': authorUrl,
+          name: post.author,
+          url: authorUrl,
+        },
         publisher: { '@id': 'https://www.meupetpoint.com.br/#business' },
         url: canonicalUrl,
         ...(post.mentions && post.mentions.length > 0
@@ -187,7 +200,9 @@ export default async function BlogPostPage({ params }: Props) {
           </h1>
           <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
             <div className="flex items-center gap-4 text-white/60 text-sm">
-              <span>{post.author}</span>
+              <a href="#sobre-o-autor" className="underline underline-offset-4 hover:text-white">
+                {post.author}
+              </a>
               <span>·</span>
               <time dateTime={post.date}>{formattedDate}</time>
               <span>·</span>
@@ -208,7 +223,7 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* Bio do autor + CTA */}
             <div className="mt-14 pt-10 border-t border-brand-100">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-10">
+              <div id="sobre-o-autor" className="flex flex-col sm:flex-row sm:items-center gap-5 mb-10 scroll-mt-28">
                 {authorProfile ? (
                   <img
                     src={authorProfile.image}
@@ -223,7 +238,13 @@ export default async function BlogPostPage({ params }: Props) {
                 )}
                 <div>
                   <p className="font-serif text-lg text-brand-black">{post.author}</p>
-                  {authorProfile && <p className="text-sm text-brand-gray/60">{authorProfile.role} · PetPoint</p>}
+                  {authorProfile && (
+                    <>
+                      <p className="text-sm text-brand-gray">{authorProfile.role} · PetPoint</p>
+                      <p className="mt-1 text-sm text-brand-gray">{authorProfile.description}</p>
+                      {authorProfile.crmv && <p className="mt-1 text-sm text-brand-gray">{authorProfile.crmv}</p>}
+                    </>
+                  )}
                 </div>
               </div>
 

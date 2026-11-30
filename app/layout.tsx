@@ -151,7 +151,6 @@ const structuredData = {
       ],
       employee: [
         { '@id': 'https://www.meupetpoint.com.br/#vinicius' },
-        { '@id': 'https://www.meupetpoint.com.br/#nathalia' },
         { '@id': 'https://www.meupetpoint.com.br/#larissa' },
       ],
       sameAs: ['https://instagram.com/petpointanimal'],
@@ -172,7 +171,6 @@ const structuredData = {
       sameAs: ['https://instagram.com/petpointanimal'],
       member: [
         { '@id': 'https://www.meupetpoint.com.br/#vinicius' },
-        { '@id': 'https://www.meupetpoint.com.br/#nathalia' },
         { '@id': 'https://www.meupetpoint.com.br/#larissa' },
       ],
       dateModified: '2026-06-01',
@@ -204,32 +202,6 @@ const structuredData = {
         'Diagnóstico Clínico Veterinário',
         'Medicina Veterinária Preventiva',
         'Saúde Animal',
-      ],
-      worksFor: { '@id': 'https://www.meupetpoint.com.br/#business' },
-      dateModified: '2026-06-01',
-    },
-
-    // Person — Dra. Nathalia
-    {
-      '@type': 'Person',
-      '@id': 'https://www.meupetpoint.com.br/#nathalia',
-      name: 'Dra. Nathalia',
-      jobTitle: 'Médica Veterinária — Anestesia e Clínica Geral',
-      image: 'https://www.meupetpoint.com.br/images/team/nat.webp',
-      hasCredential: {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'Registro Profissional',
-        recognizedBy: {
-          '@type': 'Organization',
-          name: 'Conselho Regional de Medicina Veterinária de Santa Catarina',
-          alternateName: 'CRMV-SC',
-        },
-        identifier: 'CRMV-SC 14519',
-      },
-      knowsAbout: [
-        'Anestesiologia Veterinária',
-        'Clínica Geral Veterinária',
-        'Medicina Interna Veterinária',
       ],
       worksFor: { '@id': 'https://www.meupetpoint.com.br/#business' },
       dateModified: '2026-06-01',

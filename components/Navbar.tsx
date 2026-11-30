@@ -1,33 +1,42 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Menu, X, MapPin } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Menu, X } from 'lucide-react';
 import type { NavItem } from '@/types';
 
 const navItems: NavItem[] = [
   { label: 'Início', href: '/' },
-  { label: 'Medicina Veterinária', href: '/#authority' },
-  { label: 'Estética', href: '/#services' },
-  { label: 'PetShop', href: '/#services' },
+  { label: 'Medicina Veterinária', href: '/#clinica' },
+  { label: 'Estética', href: '/#estetica' },
+  { label: 'PetShop', href: '/#petshop' },
   { label: 'Blog', href: '/blog' },
   { label: 'Localização', href: '/#contact' },
 ];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobileMenu = useRef<HTMLDetailsElement>(null);
+
+  const closeMobileMenu = () => {
+    if (mobileMenu.current) mobileMenu.current.open = false;
+  };
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+      const menu = mobileMenu.current;
+      if (e.key === 'Escape' && menu?.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
@@ -86,50 +95,34 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Menu de navegacao"
-          aria-expanded={isMobileMenuOpen}
-          aria-haspopup="menu"
-          className={`lg:hidden p-2 rounded-lg ${isScrolled ? 'text-brand-black' : 'text-white'}`}
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </button>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`fixed inset-0 bg-white z-40 transform transition-transform duration-300 ease-in-out lg:hidden ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-        style={{ top: '0', height: '100vh' }}
-      >
-        <div className="flex flex-col items-center justify-center h-full space-y-8 p-6">
-          <button
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="absolute top-6 right-6 p-2 text-brand-gray"
+        <details ref={mobileMenu} className="group lg:hidden">
+          <summary
+            aria-label="Menu de navegação"
+            className="list-none cursor-pointer rounded-lg bg-white/95 p-2 text-brand-black shadow-sm [&::-webkit-details-marker]:hidden"
           >
-            <X className="w-8 h-8" />
-          </button>
-
-          {navItems.map((item) => (
+            <Menu aria-hidden="true" className="group-open:hidden" />
+            <X aria-hidden="true" className="hidden group-open:block" />
+          </summary>
+          <div className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-6rem)] flex-col gap-3 overflow-y-auto border-t border-brand-100 bg-white px-6 py-4 shadow-lg">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={closeMobileMenu}
+                className="py-1 font-serif text-lg font-medium text-brand-black hover:text-accent-500"
+              >
+                {item.label}
+              </a>
+            ))}
             <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-2xl font-serif font-medium text-brand-black hover:text-accent-500"
+              href="/#contact"
+              onClick={closeMobileMenu}
+              className="self-start rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white"
             >
-              {item.label}
+              Agendar Agora
             </a>
-          ))}
-          <a
-            href="/#contact"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="px-8 py-3 bg-brand-600 text-white rounded-full text-lg font-semibold shadow-xl"
-          >
-            Agendar Agora
-          </a>
-        </div>
+          </div>
+        </details>
       </div>
     </nav>
   );
