@@ -7,16 +7,16 @@ import Estetica from '@/components/Estetica';
 import PetShop from '@/components/PetShop';
 import Clinica from '@/components/Clinica';
 import Team from '@/components/Team';
-import Blog from '@/components/Blog';
+import GuiaDoTutor from '@/components/GuiaDoTutor';
 import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
 import Insta from '@/components/Insta';
 import Contato from '@/components/Contato';
 import Footer from '@/components/Footer';
-import type { BlogPostMeta } from '@/features/blog/types';
+import type { GuidePostMeta } from '@/features/guia/types';
 
 interface HomePageProps {
-  posts: BlogPostMeta[];
+  posts: GuidePostMeta[];
 }
 
 export default function HomePage({ posts }: HomePageProps) {
@@ -32,7 +32,7 @@ export default function HomePage({ posts }: HomePageProps) {
         <PetShop />
         <Clinica />
         <Team />
-        <Blog posts={posts} />
+        <GuiaDoTutor posts={posts} />
         <Testimonials />
         <FAQ />
         <Insta />

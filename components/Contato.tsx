@@ -5,11 +5,35 @@ import { clinicContact, petShopContact } from '@/features/services/contact';
 import { Reveal } from './ui/Reveal';
 import { Phone, MapPin, Clock, MessageCircle, ArrowUpRight } from 'lucide-react';
 
-function Contato() {
+function Contato({ standalone = false }: { standalone?: boolean }) {
   const [mapLoaded, setMapLoaded] = useState(false);
+  const Heading = standalone ? 'h1' : 'h2';
+  const CardHeading = standalone ? 'h2' : 'h3';
+  const contactActions = (
+    <div id="agendamento" className={`${standalone ? 'mb-12' : 'mt-14'} flex scroll-mt-28 flex-wrap justify-center gap-4`}>
+      <a
+        href={clinicContact.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-3 px-6 sm:px-10 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-xl shadow-accent-500/25"
+      >
+        <MessageCircle className="w-5 h-5 shrink-0" />
+        WhatsApp da Clínica
+      </a>
+      <a
+        href={petShopContact.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-3 px-6 sm:px-10 py-4 border border-white/25 text-white hover:bg-white/10 font-semibold rounded-full transition-colors"
+      >
+        <MessageCircle className="w-5 h-5 shrink-0" />
+        WhatsApp do Pet Shop e Banho e Tosa
+      </a>
+    </div>
+  );
 
   return (
-    <section id="contact" className="py-32 bg-brand-900 text-white relative overflow-hidden below-fold">
+    <section id="contact" className={`relative overflow-hidden bg-brand-900 py-32 text-white ${standalone ? '' : 'below-fold'}`}>
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-200 h-100 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(207,46,120,0.08) 0%, transparent 70%)' }}
@@ -19,20 +43,28 @@ function Contato() {
 
         <Reveal width="100%">
           <div className="text-center mb-16">
-            <span className="text-accent-400 font-bold tracking-widest uppercase text-xs mb-4 block">
-              Localização & Contato
-            </span>
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight">
-              Entre em contato{' '}
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-accent-400 to-accent-500">
-                conosco
+            {!standalone && (
+              <span className="text-accent-400 font-bold tracking-widest uppercase text-xs mb-4 block">
+                Localização & Contato
               </span>
-            </h2>
+            )}
+            <Heading className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight">
+              {standalone ? 'Contato e localização' : (
+                <>
+                  Entre em contato{' '}
+                  <span className="text-transparent bg-clip-text bg-linear-to-r from-accent-400 to-accent-500">
+                    conosco
+                  </span>
+                </>
+              )}
+            </Heading>
             <p className="text-white/50 text-lg mt-4 max-w-xl mx-auto">
               Estamos em Morro da Fumaça e prontos para cuidar do seu pet com toda atenção que ele merece.
             </p>
           </div>
         </Reveal>
+
+        {standalone && contactActions}
 
         <Reveal delay={150} width="100%">
           <div
@@ -77,7 +109,7 @@ function Contato() {
                 </div>
                 <div>
                   <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.15em] mb-1">Contato</p>
-                  <h3 className="font-serif text-xl text-white leading-tight">Telefônico</h3>
+                  <CardHeading className="font-serif text-xl text-white leading-tight">Telefônico</CardHeading>
                 </div>
                 <div className="flex flex-col gap-3">
                   <a href={clinicContact.tel} className="flex items-center justify-between gap-3 text-white hover:text-accent-300 transition-colors">
@@ -117,7 +149,7 @@ function Contato() {
                 </div>
                 <div>
                   <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.15em] mb-1">Onde estamos</p>
-                  <h3 className="font-serif text-xl text-white leading-tight">Endereço</h3>
+                  <CardHeading className="font-serif text-xl text-white leading-tight">Endereço</CardHeading>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-col gap-0.5">
@@ -156,7 +188,7 @@ function Contato() {
                 </div>
                 <div>
                   <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.15em] mb-1">Horários</p>
-                  <h3 className="font-serif text-xl text-white leading-tight">Atendimento</h3>
+                  <CardHeading className="font-serif text-xl text-white leading-tight">Atendimento</CardHeading>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between">
@@ -185,28 +217,7 @@ function Contato() {
 
         </div>
 
-        <Reveal delay={500} width="100%">
-          <div className="mt-14 flex flex-wrap justify-center gap-4">
-            <a
-              href={clinicContact.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-3 px-6 sm:px-10 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-xl shadow-accent-500/25"
-            >
-              <MessageCircle className="w-5 h-5 shrink-0" />
-              WhatsApp da Clínica
-            </a>
-            <a
-              href={petShopContact.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-3 px-6 sm:px-10 py-4 border border-white/25 text-white hover:bg-white/10 font-semibold rounded-full transition-colors"
-            >
-              <MessageCircle className="w-5 h-5 shrink-0" />
-              WhatsApp do Pet Shop e Banho e Tosa
-            </a>
-          </div>
-        </Reveal>
+        {!standalone && <Reveal delay={500} width="100%">{contactActions}</Reveal>}
 
       </div>
     </section>

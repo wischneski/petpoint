@@ -3,8 +3,8 @@
  *
  * Fonte única de verdade para todas as especialidades da PetPoint.
  * Usado em:
- *  - app/blog/especialidades/page.tsx (hub)
- *  - app/blog/especialidades/[slug]/page.tsx (artigos individuais)
+ *  - app/(internas)/clinica-veterinaria/page.tsx (hub)
+ *  - app/(internas)/clinica-veterinaria/[slug]/page.tsx (páginas dos serviços)
  *  - components/Clinica.tsx (cards com links)
  */
 

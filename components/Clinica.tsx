@@ -104,7 +104,7 @@ function Clinica() {
             return (
               <div key={idx} className="shrink-0" style={{ width: CARD_W, scrollSnapAlign: 'start' }}>
                 <Link
-                  href={`/blog/especialidades/${item.slug}`}
+                  href={`/clinica-veterinaria/${item.slug}`}
                   className="relative w-full rounded-2xl overflow-hidden cursor-pointer block"
                   style={{ aspectRatio: '1 / 1' }}
                   onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}

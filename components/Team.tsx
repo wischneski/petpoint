@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { getAuthorProfile } from '@/features/blog/lib/authors';
+import { getAuthorProfile } from '@/features/guia/lib/authors';
 import { Reveal } from './ui/Reveal';
 import { Globe, Share2, ChevronLeft, ChevronRight } from 'lucide-react';
 

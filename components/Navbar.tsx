@@ -5,12 +5,12 @@ import { Menu, X } from 'lucide-react';
 import type { NavItem } from '@/types';
 
 const navItems: NavItem[] = [
-  { label: 'Início', href: '/' },
-  { label: 'Medicina Veterinária', href: '/#clinica' },
-  { label: 'Estética', href: '/#estetica' },
-  { label: 'PetShop', href: '/#petshop' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Localização', href: '/#contact' },
+  { label: 'Clínica', href: '/clinica-veterinaria' },
+  { label: 'Pet shop', href: '/pet-shop' },
+  { label: 'Banho e tosa', href: '/banho-e-tosa' },
+  { label: 'Guia do tutor', href: '/guia' },
+  { label: 'Sobre nós', href: '/sobre' },
+  { label: 'Contato', href: '/contato' },
 ];
 
 export function Navbar() {
@@ -51,7 +51,7 @@ export function Navbar() {
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-1 group">
+        <a href="/" aria-label="PetPoint — Início" className="flex items-center gap-1 group">
           <div className="relative flex items-center">
             {/* Logo Construction based on image provided */}
             <span className="font-logo-script text-4xl md:text-5xl transition-colors text-accent-500 leading-none">
@@ -72,12 +72,12 @@ export function Navbar() {
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden items-center gap-5 lg:flex xl:gap-8">
           {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className={`text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap text-sm font-medium transition-colors ${
                 isScrolled ? 'text-brand-gray hover:text-accent-500' : 'text-white/90 hover:text-white'
               }`}
             >
@@ -85,13 +85,13 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href="/#contact"
-            className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all transform hover:scale-105 active:scale-95 ${isScrolled
+            href="/contato"
+            className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold transition-all transform hover:scale-105 active:scale-95 ${isScrolled
               ? 'bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/20'
               : 'bg-white text-brand-900 hover:bg-brand-50'
               }`}
           >
-            Agendar Agora
+            Agendar atendimento
           </a>
         </div>
 
@@ -115,11 +115,11 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="/#contact"
+              href="/contato"
               onClick={closeMobileMenu}
               className="self-start rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white"
             >
-              Agendar Agora
+              Agendar atendimento
             </a>
           </div>
         </details>

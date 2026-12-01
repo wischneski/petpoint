@@ -4,15 +4,15 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Página não encontrada | PetPoint',
-  description: 'Encontre os serviços, o blog e os canais de contato da PetPoint.',
+  description: 'Encontre os serviços, o Guia do Tutor e os canais de contato da PetPoint.',
   alternates: { canonical: null },
   robots: { index: false, follow: true },
 };
 
 const recoveryLinks = [
   { href: '/#services', label: 'Ver nossos serviços' },
-  { href: '/blog', label: 'Abrir o blog' },
-  { href: '/#contact', label: 'Falar com a PetPoint' },
+  { href: '/guia', label: 'Abrir o Guia do Tutor' },
+  { href: '/contato', label: 'Falar com a PetPoint' },
 ];
 
 export default function NotFound() {

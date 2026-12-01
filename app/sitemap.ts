@@ -3,7 +3,7 @@
  *
  * Gera o sitemap.xml durante o build.
  * Substitui o antigo public/sitemap.xml, que só listava a homepage —
- * as rotas do blog e das especialidades não eram descobertas pelo
+ * as rotas do guia e da clínica não eram descobertas pelo
  * Google/crawlers de IA por não estarem no sitemap.
  *
  * Puxa slugs dinamicamente de getAllPostSlugs()/getAllSpecialtySlugs(),
@@ -11,7 +11,7 @@
  */
 
 import type { MetadataRoute } from 'next';
-import { getAllPosts } from '@/features/blog/lib/mdx';
+import { getAllPosts } from '@/features/guia/lib/mdx';
 import { getAllSpecialtySlugs } from '@/features/especialidades/data';
 
 const BASE_URL = 'https://www.meupetpoint.com.br';
@@ -40,47 +40,54 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ],
     },
     {
-      url: `${BASE_URL}/blog`,
+      url: `${BASE_URL}/guia`,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/blog/caes`,
+      url: `${BASE_URL}/guia/caes`,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/blog/gatos`,
+      url: `${BASE_URL}/guia/gatos`,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/blog/especialidades`,
+      url: `${BASE_URL}/clinica-veterinaria`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/blog/estetica`,
+      url: `${BASE_URL}/banho-e-tosa`,
       changeFrequency: 'monthly',
       priority: 0.8,
       images: [`${BASE_URL}/images/services/estetica.webp`],
     },
     {
-      url: `${BASE_URL}/blog/petshop`,
+      url: `${BASE_URL}/pet-shop`,
       changeFrequency: 'monthly',
       priority: 0.8,
       images: [`${BASE_URL}/images/services/petshop.webp`],
     },
+    {
+      url: `${BASE_URL}/sobre`,
+      images: [`${BASE_URL}/images/fachada.webp`],
+    },
+    {
+      url: `${BASE_URL}/contato`,
+    },
   ];
 
   const specialtyRoutes: SitemapEntry[] = specialtySlugs.map(({ slug }) => ({
-    url: `${BASE_URL}/blog/especialidades/${slug}`,
+    url: `${BASE_URL}/clinica-veterinaria/${slug}`,
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
 
   const postRoutes: SitemapEntry[] = posts.map((post) => ({
-    url: `${BASE_URL}/blog/${post.slug}`,
+    url: `${BASE_URL}/guia/${post.slug}`,
     lastModified: post.date,
     changeFrequency: 'monthly',
     priority: 0.6,

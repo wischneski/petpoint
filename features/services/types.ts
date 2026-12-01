@@ -3,8 +3,8 @@
  *
  * Os 3 pilares exibidos nos cards "Soluções Completas para o Bem-Estar"
  * (components/Services.tsx). Clínica já tem conteúdo rico e um hub próprio
- * em /blog/especialidades — aqui ela só aponta pra lá via `href`. Estética
- * e PetShop ganham artigos próprios em /blog/estetica e /blog/petshop.
+ * em /clinica-veterinaria — aqui ela só aponta pra lá via `href`. Estética
+ * e PetShop ganham artigos próprios em /banho-e-tosa e /pet-shop.
  */
 
 import type { LucideIcon } from 'lucide-react';
