@@ -1,5 +1,6 @@
 import { Reveal } from './ui/Reveal';
 import { ArrowRight } from 'lucide-react';
+import { petShopContact } from '@/features/services/contact';
 
 const features = [
   {
@@ -107,7 +108,7 @@ export default function Estetica() {
 
             <Reveal delay={550}>
               <a
-                href="https://wa.me/554899120084"
+                href={petShopContact.whatsapp}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-accent-500/30 self-start"

@@ -1,4 +1,5 @@
 import { Stethoscope, Scissors, ShoppingBag, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { clinicContact } from '@/features/services/contact';
 
 const items = [
   {
@@ -29,7 +30,7 @@ const items = [
     icon: MessageCircle,
     label: 'WhatsApp',
     desc: 'Atendimento imediato',
-    href: 'https://wa.me/554899120084',
+    href: clinicContact.whatsapp,
     accent: '#22c55e',
     bg: 'rgba(34,197,94,0.12)',
     external: true,

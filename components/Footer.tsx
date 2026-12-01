@@ -1,4 +1,5 @@
 import { MapPin, Clock, Phone } from 'lucide-react';
+import { clinicContact, petShopContact } from '@/features/services/contact';
 import { InstagramIcon } from './ui/InstagramIcon';
 
 export default function Footer() {
@@ -21,7 +22,7 @@ export default function Footer() {
             </p>
           </div>
           <a
-            href="https://wa.me/554899120084"
+            href={clinicContact.whatsapp}
             className="whitespace-nowrap bg-brand-600 hover:bg-brand-500 text-white px-10 py-5 rounded-full font-bold text-lg transition-all transform hover:-translate-y-1 shadow-2xl shadow-brand-900/50"
           >
             AGENDAR CHECK-UP
@@ -48,9 +49,17 @@ export default function Footer() {
                 <MapPin className="w-5 h-5 text-accent-500 shrink-0" />
                 <span>R. Teresa Mariana de Jesus, 135<br />Centro, Morro da Fumaça - SC, 88830-000</span>
               </li>
-              <li className="flex items-center gap-3">
+              <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-accent-500 shrink-0" />
-                <a href="tel:+554899120084" className="hover:text-white/80 transition-colors">(48) 99912-0084</a>
+                <a href={clinicContact.tel} className="hover:text-white/80 transition-colors">
+                  Clínica<br />{clinicContact.display}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-accent-500 shrink-0" />
+                <a href={petShopContact.tel} className="hover:text-white/80 transition-colors">
+                  Pet Shop e Banho e Tosa<br />{petShopContact.display}
+                </a>
               </li>
             </ul>
           </div>

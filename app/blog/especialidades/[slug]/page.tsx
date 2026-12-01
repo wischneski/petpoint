@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle, Phone } from 'lucide-react';
 import { getAllSpecialtySlugs, getSpecialtyBySlug } from '@/features/especialidades/data';
+import { clinicContact } from '@/features/services/contact';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -268,7 +269,7 @@ export default async function EspecialidadePage({ params }: Props) {
             A equipe da PetPoint está disponível para tirar dúvidas e agendar o atendimento do seu pet.
           </p>
           <a
-            href="https://wa.me/554899120084"
+            href={clinicContact.whatsapp}
             target="_blank"
             rel="noreferrer noopener"
             className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-accent-500/20"

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Reveal } from './ui/Reveal';
+import { clinicContact, petShopContact } from '@/features/services/contact';
 
 interface FAQItem {
   question: string;
@@ -12,7 +13,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     question: 'A PetPoint atende emergências sem agendamento prévio?',
-    answer: 'Sim. A PetPoint possui atendimento de urgências e emergências sem necessidade de agendamento prévio. Entre em contato pelo WhatsApp (48) 99912-0084 para orientação imediata.',
+    answer: `Sim. A PetPoint possui atendimento de urgências e emergências sem necessidade de agendamento prévio. Entre em contato pelo WhatsApp ${clinicContact.display} para orientação imediata.`,
   },
   {
     question: 'Quais animais são atendidos na clínica?',
@@ -28,7 +29,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'Como funciona o serviço de banho e tosa?',
-    answer: 'O banho e tosa é realizado com produtos Pelôncio, por profissionais treinados no manejo humanizado. Agendamento pelo WhatsApp da loja: (48) 99955-6555.',
+    answer: `O banho e tosa é realizado com produtos Pelôncio, por profissionais treinados no manejo humanizado. Agendamento pelo WhatsApp da loja: ${petShopContact.display}.`,
   },
   {
     question: 'A clínica realiza cirurgias de alta complexidade?',

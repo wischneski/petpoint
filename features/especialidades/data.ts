@@ -8,6 +8,8 @@
  *  - components/Clinica.tsx (cards com links)
  */
 
+import { clinicContact } from '@/features/services/contact';
+
 export interface FAQ {
   question: string;
   answer: string;
@@ -88,7 +90,7 @@ export const specialties: Specialty[] = [
       {
         question: 'Como agendar uma consulta na PetPoint?',
         answer:
-          'Pelo WhatsApp (48) 99912-0084. O atendimento é com hora marcada de segunda a sexta das 7h30 às 18h30 e sábados das 7h30 às 12h.',
+          `Pelo WhatsApp ${clinicContact.display}. O atendimento é com hora marcada de segunda a sexta das 7h30 às 18h30 e sábados das 7h30 às 12h.`,
       },
     ],
   },
@@ -544,12 +546,12 @@ export const specialties: Specialty[] = [
       'Sangramento que não para',
     ],
     howWeDoIt:
-      'Quando o tutor entra em contato pelo WhatsApp (48) 99912-0084, a equipe já orienta sobre o que fazer enquanto se desloca até a clínica. Na chegada, o pet é avaliado com prioridade. A equipe tem estrutura para estabilizar, examinar e iniciar o tratamento sem perda de tempo. Em casos que exigem procedimentos cirúrgicos de urgência, o Dr. Vinicius é acionado.',
+      `Quando o tutor entra em contato pelo WhatsApp ${clinicContact.display}, a equipe já orienta sobre o que fazer enquanto se desloca até a clínica. Na chegada, o pet é avaliado com prioridade. A equipe tem estrutura para estabilizar, examinar e iniciar o tratamento sem perda de tempo. Em casos que exigem procedimentos cirúrgicos de urgência, o Dr. Vinicius é acionado.`,
     faqs: [
       {
         question: 'Preciso agendar para atendimento de urgência?',
         answer:
-          'Não. Urgências são atendidas sem agendamento. Entre em contato pelo WhatsApp (48) 99912-0084 para orientação imediata sobre o caso do seu pet.',
+          `Não. Urgências são atendidas sem agendamento. Entre em contato pelo WhatsApp ${clinicContact.display} para orientação imediata sobre o caso do seu pet.`,
       },
       {
         question: 'O que fazer enquanto levo o pet de urgência para a clínica?',

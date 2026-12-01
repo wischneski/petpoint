@@ -10,6 +10,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle, MessageCircle } from 'lucide-react';
+import { petShopContact } from '@/features/services/contact';
 
 const CANONICAL_URL = 'https://www.meupetpoint.com.br/blog/petshop';
 
@@ -30,7 +31,7 @@ const faqs = [
   {
     question: 'Como faço um pedido ou tiro dúvida sobre um produto?',
     answer:
-      'Pelo WhatsApp da loja, (48) 99955-6555. A equipe informa disponibilidade e orienta sobre qual produto atende melhor o seu pet.',
+      `Pelo WhatsApp da loja, ${petShopContact.display}. A equipe informa disponibilidade e orienta sobre qual produto atende melhor o seu pet.`,
   },
 ];
 
@@ -197,7 +198,7 @@ export default function PetShopPage() {
             Fale com a equipe da loja pelo WhatsApp e confirme disponibilidade antes de vir até a PetPoint.
           </p>
           <a
-            href="https://wa.me/554899556555"
+            href={petShopContact.whatsapp}
             target="_blank"
             rel="noreferrer noopener"
             className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-accent-500/20"

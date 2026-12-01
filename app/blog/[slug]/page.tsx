@@ -16,6 +16,7 @@ import { ArrowLeft, MessageCircle } from 'lucide-react';
 import { getAllPostSlugs, getPostBySlug } from '@/features/blog/lib/mdx';
 import { getAuthorProfile } from '@/features/blog/lib/authors';
 import { markdownToPlainText } from '@/features/blog/lib/plain-text';
+import { clinicContact } from '@/features/services/contact';
 import { BlogPostBody } from '@/features/blog/components/BlogPostBody';
 import { BlogFAQ } from '@/features/blog/components/BlogFAQ';
 import { TableOfContents } from '@/features/blog/components/TableOfContents';
@@ -254,7 +255,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <p className="text-white/60 text-sm">Fale com a nossa equipe pelo WhatsApp e agende uma avaliação.</p>
                 </div>
                 <a
-                  href="https://wa.me/554899120084"
+                  href={clinicContact.whatsapp}
                   className="inline-flex items-center gap-2 whitespace-nowrap bg-accent-500 hover:bg-accent-600 text-white px-8 py-4 rounded-full font-bold transition-all transform hover:-translate-y-1 shadow-xl shadow-black/20"
                 >
                   <MessageCircle className="w-5 h-5" />

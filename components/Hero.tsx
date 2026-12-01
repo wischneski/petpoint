@@ -1,4 +1,5 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
+import { clinicContact, petShopContact } from '@/features/services/contact';
 import { VitalityField } from './ui/VitalityField';
 
 export function Hero() {
@@ -36,7 +37,7 @@ export function Hero() {
 
           <div className="hero-cta flex flex-col sm:flex-row gap-6">
             <a
-              href="https://wa.me/554899120084"
+              href={clinicContact.whatsapp}
               className="group relative px-8 py-4 bg-accent-600 rounded-full text-white font-semibold overflow-hidden shadow-[0_0_20px_rgba(207,46,120,0.5)] transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(207,46,120,0.7)]"
             >
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
@@ -47,7 +48,7 @@ export function Hero() {
             </a>
 
             <a
-              href="https://wa.me/554899556555"
+              href={petShopContact.whatsapp}
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 text-white/60 hover:text-white/90 text-sm underline underline-offset-4 transition-colors"

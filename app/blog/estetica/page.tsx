@@ -10,6 +10,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle, Phone } from 'lucide-react';
+import { petShopContact } from '@/features/services/contact';
 
 const CANONICAL_URL = 'https://www.meupetpoint.com.br/blog/estetica';
 
@@ -32,7 +33,7 @@ const faqs = [
   {
     question: 'Como agendar um horário no Centro de Estética?',
     answer:
-      'Pelo WhatsApp (48) 99912-0084. Informe o porte e a raça do pet para que a equipe já prepare o atendimento adequado.',
+      `Pelo WhatsApp ${petShopContact.display}. Informe o porte e a raça do pet para que a equipe já prepare o atendimento adequado.`,
   },
 ];
 
@@ -201,7 +202,7 @@ export default function EsteticaPage() {
             Conte o porte e a raça do seu pet e a equipe já prepara o atendimento.
           </p>
           <a
-            href="https://wa.me/554899120084"
+            href={petShopContact.whatsapp}
             target="_blank"
             rel="noreferrer noopener"
             className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-accent-500/20"

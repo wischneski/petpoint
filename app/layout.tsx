@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import { Great_Vibes } from 'next/font/google';
 import Script from 'next/script';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
+import { clinicContact, petShopContact } from '@/features/services/contact';
 import './globals.css';
 
 const greatVibes = Great_Vibes({
@@ -117,7 +118,11 @@ const structuredData = {
         url: 'https://www.meupetpoint.com.br/images/meta/logo.webp',
       },
       url: 'https://www.meupetpoint.com.br',
-      telephone: '+55-48-99912-0084',
+      telephone: clinicContact.international,
+      contactPoint: [
+        { '@type': 'ContactPoint', contactType: 'Clínica Veterinária', telephone: clinicContact.international },
+        { '@type': 'ContactPoint', contactType: 'Pet Shop e Banho e Tosa', telephone: petShopContact.international },
+      ],
       priceRange: '$$',
       foundingDate: '2012',
       slogan: 'Amor com Precisão',
@@ -232,7 +237,7 @@ const structuredData = {
           name: 'A PetPoint atende emergências sem agendamento prévio?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sim. A PetPoint possui atendimento de urgências e emergências sem necessidade de agendamento prévio. Entre em contato pelo WhatsApp (48) 99912-0084 para orientação imediata.',
+            text: `Sim. A PetPoint possui atendimento de urgências e emergências sem necessidade de agendamento prévio. Entre em contato pelo WhatsApp ${clinicContact.display} para orientação imediata.`,
           },
         },
         {
@@ -264,7 +269,7 @@ const structuredData = {
           name: 'Como funciona o serviço de banho e tosa na PetPoint?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'O banho e tosa é realizado com produtos Pelôncio, por profissionais treinados no manejo humanizado. Agendamento pelo WhatsApp da loja: (48) 99955-6555.',
+            text: `O banho e tosa é realizado com produtos Pelôncio, por profissionais treinados no manejo humanizado. Agendamento pelo WhatsApp da loja: ${petShopContact.display}.`,
           },
         },
         {

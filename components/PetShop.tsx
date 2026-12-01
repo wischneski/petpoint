@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { Reveal } from './ui/Reveal';
 import { ArrowRight } from 'lucide-react';
+import { petShopContact } from '@/features/services/contact';
 
 interface CardProps {
   image: string;
@@ -13,7 +14,7 @@ interface CardProps {
 
 const Card: FC<CardProps> = ({ image, alt, sub, title, large, delay = 0 }) => (
   <a
-    href="https://wa.me/554899556555"
+    href={petShopContact.whatsapp}
     target="_blank"
     rel="noreferrer"
     className="group relative rounded-2xl overflow-hidden cursor-pointer flex flex-col w-full h-full"
@@ -62,7 +63,7 @@ export default function PetShop() {
           </Reveal>
           <Reveal delay={200}>
             <a
-              href="https://wa.me/554899556555"
+              href={petShopContact.whatsapp}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-white/50 hover:text-white text-sm font-medium transition-colors border-b border-white/20 pb-1 whitespace-nowrap"
@@ -99,7 +100,7 @@ export default function PetShop() {
               Atendemos pets de todas as espécies.
             </p>
             <a
-              href="https://wa.me/554899556555"
+              href={petShopContact.whatsapp}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-accent-500/30 self-start"

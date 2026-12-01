@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { clinicContact } from '@/features/services/contact';
 import { Reveal } from './ui/Reveal';
 import { ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -151,7 +152,7 @@ function Clinica() {
               Agende uma consulta e descubra por que somos referência em saúde animal em Morro da Fumaça.
             </p>
             <a
-              href="https://wa.me/554899120084"
+              href={clinicContact.whatsapp}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-xl shadow-accent-500/20 whitespace-nowrap"
