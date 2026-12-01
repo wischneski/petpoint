@@ -1,4 +1,4 @@
-# robots.txt para PetPoint Hospital Veterinário
+# robots.txt para PetPoint Clínica Veterinária
 # Permite acesso a todos os crawlers, incluindo bots de IA (GEO/AEO)
 
 User-agent: *

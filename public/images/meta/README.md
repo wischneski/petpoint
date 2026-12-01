@@ -105,7 +105,7 @@
 │  MEDICINA DE PONTA                  │
 │  CUIDADO REAL                       │
 │                                     │
-│  Hospital Veterinário & Estética    │
+│  Clínica Veterinária & Estética     │
 │  Morro da Fumaça/SC                 │
 │                                     │
 │  [Ícone de Patinha]                 │

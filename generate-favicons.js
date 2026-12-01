@@ -161,7 +161,7 @@ async function generateFavicons(inputImage) {
     console.log('📱 Gerando manifest.json para PWA...');
 
     const manifest = {
-      name: "PetPoint Hospital Veterinário & Estética",
+      name: "PetPoint Clínica Veterinária & Estética",
       short_name: "PetPoint",
       description: "Medicina de ponta e cuidado real para seu pet em Morro da Fumaça/SC",
       start_url: "/",

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: specialty.metaTitle,
     description: specialty.metaDescription,
     keywords: specialty.keywords,
-    authors: [{ name: 'PetPoint Hospital Veterinário' }],
+    authors: [{ name: 'PetPoint Clínica Veterinária' }],
     robots: { index: true, follow: true },
     alternates: {
       canonical: `https://www.meupetpoint.com.br/blog/especialidades/${specialty.slug}`,
@@ -80,7 +80,7 @@ const authorMap = {
   },
   equipe: {
     name: 'Equipe PetPoint',
-    role: 'Hospital Veterinário',
+    role: 'Clínica Veterinária',
     crmv: '',
     id: 'https://www.meupetpoint.com.br/#business',
   },

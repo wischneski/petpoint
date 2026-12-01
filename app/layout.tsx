@@ -44,14 +44,13 @@ export const metadata: Metadata = {
   keywords: [
     'veterinário morro da fumaça',
     'clínica veterinária',
-    'hospital veterinário',
     'estética pet',
     'petshop',
     'banho e tosa',
     'cirurgia veterinária',
     'emergência pet',
   ],
-  authors: [{ name: 'PetPoint Hospital Veterinário' }],
+  authors: [{ name: 'PetPoint Clínica Veterinária' }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: 'https://www.meupetpoint.com.br/',
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
     title: 'PetPoint | Clínica Veterinária & Estética',
     description:
       'Medicina de ponta e cuidado real para seu pet. A melhor clínica veterinária de Morro da Fumaça/SC.',
-    images: [{ url: '/images/meta/og-image.webp', width: 1200, height: 630, alt: 'PetPoint Hospital Veterinário e Estética' }],
+    images: [{ url: '/images/meta/og-image.webp', width: 1200, height: 630, alt: 'PetPoint Clínica Veterinária e Estética' }],
     url: 'https://www.meupetpoint.com.br/',
     type: 'website',
     locale: 'pt_BR',
@@ -108,7 +107,7 @@ const structuredData = {
     {
       '@type': ['LocalBusiness', 'VeterinaryCare'],
       '@id': 'https://www.meupetpoint.com.br/#business',
-      name: 'PetPoint Hospital Veterinário & Estética',
+      name: 'PetPoint Clínica Veterinária & Estética',
       alternateName: 'PetPoint',
       description:
         'Clínica veterinária de excelência em Morro da Fumaça/SC. Medicina de ponta, estética especializada e petshop premium com +14 anos de atuação.',
@@ -162,7 +161,7 @@ const structuredData = {
     {
       '@type': 'Organization',
       '@id': 'https://www.meupetpoint.com.br/#organization',
-      name: 'PetPoint Hospital Veterinário & Estética',
+      name: 'PetPoint Clínica Veterinária & Estética',
       url: 'https://www.meupetpoint.com.br',
       logo: {
         '@type': 'ImageObject',
