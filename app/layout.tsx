@@ -38,7 +38,7 @@ const playfair = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.meupetpoint.com.br'),
-  title: 'PetPoint | Hospital Veterinário & Estética em Morro da Fumaça/SC',
+  title: 'PetPoint | Clínica Veterinária & Estética em Morro da Fumaça/SC',
   description:
     'Clínica veterinária de excelência em Morro da Fumaça. Medicina de ponta, estética especializada e petshop premium. Corpo clínico qualificado, plantão 24h para emergências.',
   keywords: [
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.meupetpoint.com.br/',
   },
   openGraph: {
-    title: 'PetPoint | Hospital Veterinário & Estética',
+    title: 'PetPoint | Clínica Veterinária & Estética',
     description:
       'Medicina de ponta e cuidado real para seu pet. A melhor clínica veterinária de Morro da Fumaça/SC.',
     images: [{ url: '/images/meta/og-image.webp', width: 1200, height: 630, alt: 'PetPoint Hospital Veterinário e Estética' }],
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PetPoint | Hospital Veterinário & Estética',
+    title: 'PetPoint | Clínica Veterinária & Estética',
     description: 'Medicina de ponta e cuidado real para seu pet em Morro da Fumaça/SC',
     images: ['/images/meta/og-image.webp'],
   },
@@ -99,7 +99,7 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': 'https://www.meupetpoint.com.br/#website',
       url: 'https://www.meupetpoint.com.br',
-      name: 'PetPoint Hospital Veterinário & Estética',
+      name: 'PetPoint Clínica Veterinária & Estética',
       inLanguage: 'pt-BR',
       publisher: { '@id': 'https://www.meupetpoint.com.br/#business' },
     },

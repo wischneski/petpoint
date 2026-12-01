@@ -17,7 +17,7 @@ import { BlogSectionTabs } from '@/features/blog/components/BlogSectionTabs';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.meupetpoint.com.br'),
-  title: 'Blog | PetPoint Hospital Veterinário',
+  title: 'Blog | PetPoint Clínica Veterinária',
   description: 'Dicas, artigos e novidades sobre saúde, nutrição e bem-estar animal da equipe PetPoint.',
   alternates: { canonical: 'https://www.meupetpoint.com.br/blog' },
   openGraph: {

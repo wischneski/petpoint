@@ -6,7 +6,7 @@ import { BlogSectionTabs } from '@/features/blog/components/BlogSectionTabs';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.meupetpoint.com.br'),
-  title: 'Nossas Especialidades | PetPoint Hospital Veterinário Morro da Fumaça',
+  title: 'Nossas Especialidades | PetPoint Clínica Veterinária em Morro da Fumaça',
   description:
     'Conheça todas as especialidades médicas da PetPoint em Morro da Fumaça/SC: clínica geral, oncologia, odontologia, vacinação, diagnóstico por imagem, endoscopia, eletroquimioterapia e urgências.',
   keywords: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://www.meupetpoint.com.br/blog/especialidades' },
   openGraph: {
-    title: 'Especialidades | PetPoint Hospital Veterinário',
+    title: 'Especialidades | PetPoint Clínica Veterinária',
     description: 'Medicina veterinária especializada em Morro da Fumaça/SC.',
     url: 'https://www.meupetpoint.com.br/blog/especialidades',
     type: 'website',
