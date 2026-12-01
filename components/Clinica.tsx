@@ -3,20 +3,21 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { clinicContact } from '@/features/services/contact';
+import { specialtyImages } from '@/features/especialidades/images';
 import { Reveal } from './ui/Reveal';
 import { ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const specialties = [
-  { slug: 'clinica-geral',           image: '/images/clinica/clinica-geral.webp',     title: 'Clínica Geral',             sub: 'Prevenção & Diagnóstico',   desc: 'Consultas de rotina, check-ups preventivos e diagnóstico clínico completo para todas as espécies.' },
-  { slug: 'oncologia-cirurgia',      image: '/images/clinica/oncologia.webp',         title: 'Oncologia & Cirurgia',       sub: 'Alta Complexidade',         desc: 'Procedimentos cirúrgicos de alta complexidade e tratamento oncológico especializado em pequenos animais.' },
-  { slug: 'odontologia',             image: '/images/clinica/odontologia.webp',       title: 'Odontologia Veterinária',    sub: 'Saúde Bucal',               desc: 'Profilaxia, extração, restaurações e cirurgias orais com equipamentos odontológicos específicos para pets.' },
-  { slug: 'vacinacao',               image: '/images/clinica/vacinacao.webp',         title: 'Vacinação',                  sub: 'Prevenção & Proteção',      desc: 'Calendário vacinal completo para cães e gatos, com vacinas importadas e nacionais, garantindo a proteção do seu pet em todas as fases da vida.' },
-  { slug: 'raio-x-digital',          image: '/images/clinica/raio-x.webp',            title: 'RAIO-X Digital',             sub: 'Diagnóstico por Imagem',    desc: 'Radiografias digitais de alta resolução com resultados imediatos, permitindo diagnósticos precisos e rápidos para o seu pet.' },
-  { slug: 'ultrassonografia',        image: '/images/clinica/ultrassonografia.webp',  title: 'Ultrassonografia',           sub: 'Diagnóstico por Imagem',    desc: 'Exames ultrassonográficos com equipamento de última geração para avaliação de órgãos internos com segurança e precisão.' },
-  { slug: 'endoscopia',              image: '/images/clinica/endoscopia.png',         title: 'Endoscopia',                 sub: 'Procedimento Não Invasivo', desc: 'Exame diagnóstico e terapêutico para visualização interna e remoção de corpos estranhos sem necessidade de cirurgia.' },
-  { slug: 'eletroquimioterapia',     image: '/images/clinica/eletroquimioterapia.png',title: 'Eletroquimioterapia',        sub: 'Tratamento Oncológico',    desc: 'Tecnologia avançada que potencializa a ação dos quimioterápicos diretamente nas células tumorais com alta eficácia.' },
-  { slug: 'urgencias-emergencias',   image: '/images/clinica/urgencia.webp',          title: 'Urgências & Emergências',    sub: 'Atendimento Rápido',        desc: 'Atendimento ágil para situações críticas. Nossa equipe está preparada para agir quando mais importa.' },
-];
+  { slug: 'clinica-geral', title: 'Clínica Geral',             sub: 'Prevenção & Diagnóstico',   desc: 'Consultas de rotina, check-ups preventivos e diagnóstico clínico completo para todas as espécies.' },
+  { slug: 'oncologia-cirurgia', title: 'Oncologia & Cirurgia',       sub: 'Alta Complexidade',         desc: 'Procedimentos cirúrgicos de alta complexidade e tratamento oncológico especializado em pequenos animais.' },
+  { slug: 'odontologia', title: 'Odontologia Veterinária',    sub: 'Saúde Bucal',               desc: 'Profilaxia, extração, restaurações e cirurgias orais com equipamentos odontológicos específicos para pets.' },
+  { slug: 'vacinacao', title: 'Vacinação',                  sub: 'Prevenção & Proteção',      desc: 'Calendário vacinal completo para cães e gatos, com vacinas importadas e nacionais, garantindo a proteção do seu pet em todas as fases da vida.' },
+  { slug: 'raio-x-digital', title: 'RAIO-X Digital',             sub: 'Diagnóstico por Imagem',    desc: 'Radiografias digitais de alta resolução com resultados imediatos, permitindo diagnósticos precisos e rápidos para o seu pet.' },
+  { slug: 'ultrassonografia', title: 'Ultrassonografia',           sub: 'Diagnóstico por Imagem',    desc: 'Exames ultrassonográficos com equipamento de última geração para avaliação de órgãos internos com segurança e precisão.' },
+  { slug: 'endoscopia', title: 'Endoscopia',                 sub: 'Procedimento Não Invasivo', desc: 'Exame diagnóstico e terapêutico para visualização interna e remoção de corpos estranhos sem necessidade de cirurgia.' },
+  { slug: 'eletroquimioterapia', title: 'Eletroquimioterapia',        sub: 'Tratamento Oncológico',    desc: 'Tecnologia avançada que potencializa a ação dos quimioterápicos diretamente nas células tumorais com alta eficácia.' },
+  { slug: 'urgencias-emergencias', title: 'Urgências & Emergências',    sub: 'Atendimento Rápido',        desc: 'Atendimento ágil para situações críticas. Nossa equipe está preparada para agir quando mais importa.' },
+] as const;
 
 const CARD_W = 280;
 const GAP = 16;
@@ -59,7 +60,7 @@ function Clinica() {
             <div className="relative rounded-3xl overflow-hidden aspect-4/3 shadow-2xl shadow-brand-900/10">
               <picture>
                 <source srcSet="/images/clinica/interior-400.webp 400w, /images/clinica/interior-800.webp 800w" type="image/webp" sizes="(max-width: 1024px) 100vw, 50vw" />
-                <img src="/images/clinica/interior.webp" alt="Clínica Veterinária PetPoint" width={1200} height={900} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <img src="/images/clinica/interior.webp" alt="Mão com luva manuseia instrumentos em uma mesa de cirurgia veterinária" width={1200} height={900} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
               </picture>
               <div className="absolute inset-0 bg-linear-to-t from-brand-900/60 via-transparent to-transparent" />
 
@@ -69,7 +70,7 @@ function Clinica() {
               </div>
 
               <div className="absolute -bottom-4 -right-4 w-40 h-28 rounded-2xl overflow-hidden border-2 border-white shadow-xl hidden md:block">
-                <img src="/images/clinica/clinica-geral.webp" alt="Consulta veterinária" width={1200} height={801} loading="lazy" className="w-full h-full object-cover" />
+                <img src={specialtyImages['clinica-geral'].url} alt={specialtyImages['clinica-geral'].alt} width={1200} height={801} loading="lazy" className="w-full h-full object-cover" />
               </div>
             </div>
           </Reveal>
@@ -111,8 +112,8 @@ function Clinica() {
                   onMouseLeave={() => setHoverIdx(null)}
                 >
                   <img
-                    src={item.image}
-                    alt={item.title}
+                    src={specialtyImages[item.slug].url}
+                    alt={specialtyImages[item.slug].alt}
                     width={560}
                     height={720}
                     loading="lazy"

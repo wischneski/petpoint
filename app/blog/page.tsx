@@ -8,6 +8,7 @@
  * Estratégia: Static Generation (compatível com output: 'export')
  */
 
+import { sitePreviewImage } from '@/lib/site-images';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -27,6 +28,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     siteName: 'PetPoint',
+    images: [sitePreviewImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [sitePreviewImage],
   },
 };
 

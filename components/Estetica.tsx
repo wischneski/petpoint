@@ -1,23 +1,24 @@
 import { Reveal } from './ui/Reveal';
 import { ArrowRight } from 'lucide-react';
 import { petShopContact } from '@/features/services/contact';
+import { serviceImages } from '@/lib/site-images';
 
 const features = [
   {
     image: '/images/estetica/banho.webp',
-    alt: 'Produtos premium para banho',
+    alt: 'Ilustração de um frasco de xampu para pets com espuma ao redor',
     title: 'Banho que dura mais.',
     desc: 'Utilizamos produtos Pelôncio, uma linha dermatologicamente e oftalmologicamente testados e reconhecidos pela qualidade superior. Cada ingrediente é escolhido para mimar a pele e os pelos do seu pet, deixando-os brilhantes, saudáveis e com maior durabilidade.',
   },
   {
     image: '/images/estetica/spa.webp',
-    alt: 'Spa relaxante para pets',
+    alt: 'Ilustração de um cão em uma banheira cheia de espuma',
     title: 'Spa Relaxante.',
     desc: 'Nossos banhos são especiais, com controle eletrônico da temperatura da água, garantindo que seu pet desfrute de uma experiência tranquila e confortável — um mimo que ele vai adorar.',
   },
   {
     image: '/images/estetica/seguranca.webp',
-    alt: 'Ambiente seguro e monitorado',
+    alt: 'Ilustração de um gato com uma toalha rosa enrolada na cabeça após o banho',
     title: 'Ambiente Seguro.',
     desc: 'Monitoramento por câmeras e supervisão constante de nossa equipe. A segurança e o bem-estar do seu pet são nossa prioridade em cada etapa do atendimento.',
   },
@@ -41,8 +42,8 @@ export default function Estetica() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                   <img
-                    src="/images/services/estetica.webp"
-                    alt="Centro de Estética PetPoint"
+                    src={serviceImages.estetica.url}
+                    alt={serviceImages.estetica.alt}
                     width={800}
                     height={1000}
                     loading="lazy"

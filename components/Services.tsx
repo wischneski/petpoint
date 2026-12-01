@@ -31,13 +31,13 @@ export default function Services() {
                 <div className="absolute inset-0 z-0">
                   <picture>
                     <source
-                      srcSet={`${service.image.replace('.webp', '-400.webp')} 400w, ${service.image.replace('.webp', '-800.webp')} 800w`}
+                      srcSet={`${service.image.url.replace('.webp', '-400.webp')} 400w, ${service.image.url.replace('.webp', '-800.webp')} 800w`}
                       type="image/webp"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <img
-                      src={service.image}
-                      alt={service.title}
+                      src={service.image.url}
+                      alt={service.image.alt}
                       width={800}
                       height={533}
                       loading="lazy"

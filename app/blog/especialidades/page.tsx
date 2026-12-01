@@ -1,3 +1,4 @@
+import { serviceImages } from '@/lib/site-images';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
@@ -25,6 +26,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     siteName: 'PetPoint',
+    images: [serviceImages.clinica],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [serviceImages.clinica],
   },
   other: {
     'geo.region': 'BR-SC',
@@ -91,8 +97,8 @@ export default function EspecialidadesHubPage() {
               {/* Image */}
               <div className="relative h-48 overflow-hidden">
                 <img
-                  src={specialty.image}
-                  alt={specialty.heroAlt}
+                  src={specialty.image.url}
+                  alt={specialty.image.alt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 grayscale group-hover:grayscale-0"
                   loading="lazy"
                 />

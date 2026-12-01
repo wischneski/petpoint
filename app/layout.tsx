@@ -5,6 +5,7 @@ import { Great_Vibes } from 'next/font/google';
 import Script from 'next/script';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { clinicContact, petShopContact } from '@/features/services/contact';
+import { sitePreviewImage } from '@/lib/site-images';
 import './globals.css';
 
 const greatVibes = Great_Vibes({
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     title: 'PetPoint | Clínica Veterinária & Estética',
     description:
       'Medicina de ponta e cuidado real para seu pet. A melhor clínica veterinária de Morro da Fumaça/SC.',
-    images: [{ url: '/images/meta/og-image.webp', width: 1200, height: 630, alt: 'PetPoint Clínica Veterinária e Estética' }],
+    images: [sitePreviewImage],
     url: 'https://www.meupetpoint.com.br/',
     type: 'website',
     locale: 'pt_BR',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'PetPoint | Clínica Veterinária & Estética',
     description: 'Medicina de ponta e cuidado real para seu pet em Morro da Fumaça/SC',
-    images: ['/images/meta/og-image.webp'],
+    images: [sitePreviewImage],
   },
   icons: {
     icon: [

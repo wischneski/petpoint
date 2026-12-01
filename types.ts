@@ -18,3 +18,10 @@ export interface NavItem {
   href: string;
   isPrimary?: boolean;
 }
+
+export interface ImageMetadata {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+}

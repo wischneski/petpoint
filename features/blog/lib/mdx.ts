@@ -15,7 +15,12 @@ import { POSTS_META } from './posts-data';
 import type { BlogPost, BlogPostMeta, BlogFilters, TocHeading } from '../types';
 
 const BLOG_CONTENT_DIR = path.join(process.cwd(), 'content', 'blog');
-const PLACEHOLDER_COVER = '/images/blog/placeholder-cover.svg';
+const PLACEHOLDER_COVER = {
+  url: '/images/blog/placeholder-cover.svg',
+  alt: 'Capa ilustrada com o logotipo do Blog PetPoint',
+  width: 1200,
+  height: 900,
+};
 
 /**
  * extractHeadings(content)
@@ -61,7 +66,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
   const filePath = path.join(BLOG_CONTENT_DIR, slug, 'index.mdx');
   const content = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : '';
 
-  const coverPath = path.join(process.cwd(), 'public', meta.coverImage);
+  const coverPath = path.join(process.cwd(), 'public', meta.coverImage.url);
   const coverImage = fs.existsSync(coverPath) ? meta.coverImage : PLACEHOLDER_COVER;
 
   return { ...meta, coverImage, content, headings: extractHeadings(content) };

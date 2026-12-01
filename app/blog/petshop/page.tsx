@@ -7,6 +7,7 @@
  * encontra, como fazemos, FAQ com schema.
  */
 
+import { serviceImages } from '@/lib/site-images';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle, MessageCircle } from 'lucide-react';
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     title: 'PetShop Premium PetPoint',
     description: 'Nutrição, farmácia e acessórios num único espaço, junto com a clínica.',
     url: CANONICAL_URL,
-    images: [{ url: '/images/services/petshop.webp', width: 1200, height: 630, alt: 'PetShop Premium PetPoint' }],
+    images: [serviceImages.petshop],
     type: 'article',
     locale: 'pt_BR',
     siteName: 'PetPoint',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'PetShop Premium PetPoint',
     description: 'Mais de 500 produtos para cães, gatos e exóticos em Morro da Fumaça/SC.',
-    images: ['/images/services/petshop.webp'],
+    images: [serviceImages.petshop],
   },
 };
 
@@ -117,8 +118,8 @@ export default function PetShopPage() {
 
       <header className="relative h-[55vh] min-h-[420px] overflow-hidden bg-brand-900">
         <img
-          src="/images/services/petshop.webp"
-          alt="PetShop Premium PetPoint"
+          src={serviceImages.petshop.url}
+          alt={serviceImages.petshop.alt}
           className="absolute inset-0 w-full h-full object-cover opacity-40"
           loading="eager"
         />

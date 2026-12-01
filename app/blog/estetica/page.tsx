@@ -7,6 +7,7 @@
  * buscar, como fazemos, FAQ com schema.
  */
 
+import { serviceImages } from '@/lib/site-images';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle, Phone } from 'lucide-react';
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     title: 'Centro de Estética PetPoint',
     description: 'Mais que um banho, uma experiência de renovação para o seu pet.',
     url: CANONICAL_URL,
-    images: [{ url: '/images/services/estetica.webp', width: 1200, height: 630, alt: 'Centro de Estética PetPoint' }],
+    images: [serviceImages.estetica],
     type: 'article',
     locale: 'pt_BR',
     siteName: 'PetPoint',
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Centro de Estética PetPoint',
     description: 'Banho e tosa com produtos premium e ambiente seguro em Morro da Fumaça/SC.',
-    images: ['/images/services/estetica.webp'],
+    images: [serviceImages.estetica],
   },
 };
 
@@ -119,8 +120,8 @@ export default function EsteticaPage() {
 
       <header className="relative h-[55vh] min-h-[420px] overflow-hidden bg-brand-900">
         <img
-          src="/images/services/estetica.webp"
-          alt="Centro de Estética PetPoint"
+          src={serviceImages.estetica.url}
+          alt={serviceImages.estetica.alt}
           className="absolute inset-0 w-full h-full object-cover opacity-40"
           loading="eager"
         />

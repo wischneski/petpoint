@@ -31,7 +31,12 @@ export const POSTS_META: BlogPostMeta[] = [
     category: 'Saúde Canina',
     tags: ['prevenção', 'check-up', 'longevidade', 'saúde pet', 'cães'],
     excerpt: 'Descubra como check-ups regulares e cuidados preventivos podem garantir uma vida longa e saudável ao seu pet.',
-    coverImage: '/images/blog/longevidade-prevencao/cover.webp',
+    coverImage: {
+      url: '/images/blog/longevidade-prevencao/cover.webp',
+      alt: 'Tutora acaricia um golden retriever em casa, em uma cena de cuidado diário',
+      width: 1024,
+      height: 1024,
+    },
     readingTime: 7,
     published: true,
     faqs: [
@@ -69,7 +74,12 @@ export const POSTS_META: BlogPostMeta[] = [
     category: 'Comportamento',
     tags: ['gatos', 'comportamento', 'linguagem corporal', 'bem-estar', 'bigodes', 'ronronar'],
     excerpt: 'Aprenda a interpretar os sinais que seu gato usa para se comunicar, da cauda aos bigodes, e fortaleça o vínculo com ele.',
-    coverImage: '/images/blog/linguagem-felinos/cover.webp',
+    coverImage: {
+      url: '/images/blog/linguagem-felinos/cover.webp',
+      alt: 'Gato rajado sentado no sofá com as orelhas eretas e o olhar atento',
+      width: 1024,
+      height: 1024,
+    },
     readingTime: 8,
     published: true,
     faqs: [
@@ -118,7 +128,12 @@ export const POSTS_META: BlogPostMeta[] = [
     category: 'Nutrição',
     tags: ['nutrição', 'alimentação natural', 'ração premium', 'saúde pet'],
     excerpt: 'Natural ou industrializado? Explicamos por que rações premium e super premium são a recomendação padrão, e quando a alimentação natural realmente faz sentido.',
-    coverImage: '/images/blog/alimentacao-natural/cover.webp',
+    coverImage: {
+      url: '/images/blog/alimentacao-natural/cover.webp',
+      alt: 'Golden retriever observa uma tigela com ração e legumes na bancada da cozinha',
+      width: 1024,
+      height: 1024,
+    },
     readingTime: 7,
     published: true,
     faqs: [
@@ -159,7 +174,12 @@ export const POSTS_META: BlogPostMeta[] = [
     category: 'Novidades',
     tags: ['novidades', 'equipe', 'oncologia', 'anestesia', 'dermatologia', 'endoscopia', 'eletroquimioterapia', 'morro da fumaça'],
     excerpt: 'A PetPoint amplia o corpo clínico e passa a oferecer oncologia veterinária, anestesia para pequenos animais, dermatologia veterinária, endoscopia e eletroquimioterapia, no mesmo endereço em Morro da Fumaça.',
-    coverImage: '/images/blog/petpoint-nova-fase/nova-fase.png',
+    coverImage: {
+      url: '/images/blog/petpoint-nova-fase/nova-fase.png',
+      alt: 'Equipe da PetPoint reunida diante das prateleiras da farmácia veterinária em Morro da Fumaça',
+      width: 900,
+      height: 506,
+    },
     readingTime: 4,
     published: true,
     faqs: [
@@ -192,7 +212,12 @@ export const POSTS_META: BlogPostMeta[] = [
     category: 'Odontologia',
     tags: ['higiene bucal', 'dentes', 'odontologia pet', 'prevenção'],
     excerpt: 'Aprenda o passo a passo para acostumar seu cão ou gatinho com a escovação e evite problemas graves no futuro.',
-    coverImage: '/images/blog/como-escovar-dentes/cover.webp',
+    coverImage: {
+      url: '/images/blog/como-escovar-dentes/cover.webp',
+      alt: 'Uma mão aproxima uma escova dental da boca de um cão preto e branco',
+      width: 1024,
+      height: 1024,
+    },
     readingTime: 6,
     published: true,
     faqs: [
@@ -222,7 +247,12 @@ export const POSTS_META: BlogPostMeta[] = [
     category: 'Bem-estar',
     tags: ['sinais de dor', 'dor silenciosa', 'comportamento pet', 'prevenção'],
     excerpt: 'Pets escondem o sofrimento físico por instinto de sobrevivência. Aprenda a reconhecer os sinais mais sutis de dor em cães e gatos.',
-    coverImage: '/images/blog/sinais-dor-silenciosa/cover.webp',
+    coverImage: {
+      url: '/images/blog/sinais-dor-silenciosa/cover.webp',
+      alt: 'Gato cinza descansa deitado ao sol junto à janela',
+      width: 1024,
+      height: 1024,
+    },
     readingTime: 6,
     published: true,
     faqs: [
@@ -251,7 +281,12 @@ export const POSTS_META: BlogPostMeta[] = [
     category: 'Imunização',
     tags: ['vacinas', 'filhotes', 'prevenção', 'saúde pet', 'v8', 'v10', 'v4', 'v5'],
     excerpt: 'Entenda o calendário de vacinação essencial para cães e gatos no Brasil e garanta a proteção do seu filhote desde as primeiras semanas.',
-    coverImage: '/images/blog/vacinas-obrigatorias-filhotes/cover.webp',
+    coverImage: {
+      url: '/images/blog/vacinas-obrigatorias-filhotes/cover.webp',
+      alt: 'Filhote de golden retriever sentado na mesa de atendimento veterinário',
+      width: 1024,
+      height: 1024,
+    },
     readingTime: 6,
     published: true,
     faqs: [

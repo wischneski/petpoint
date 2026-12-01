@@ -17,6 +17,7 @@ import { getAllPostSlugs, getPostBySlug } from '@/features/blog/lib/mdx';
 import { getAuthorProfile } from '@/features/blog/lib/authors';
 import { markdownToPlainText } from '@/features/blog/lib/plain-text';
 import { clinicContact } from '@/features/services/contact';
+import { sitePreviewImage } from '@/lib/site-images';
 import { BlogPostBody } from '@/features/blog/components/BlogPostBody';
 import { BlogFAQ } from '@/features/blog/components/BlogFAQ';
 import { TableOfContents } from '@/features/blog/components/TableOfContents';
@@ -67,6 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
   const profile = getAuthorProfile(post.author);
   const authorUrl = profile ? `${SITE_URL}/#${profile.anchor}` : undefined;
+  const previewImage = post.coverImage.url.endsWith('.svg') ? sitePreviewImage : post.coverImage;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -78,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.excerpt,
       url: canonicalUrl,
-      images: [{ url: post.coverImage, width: 1200, height: 900, alt: post.title }],
+      images: [previewImage],
       type: 'article',
       publishedTime: post.date,
       authors: authorUrl ? [authorUrl] : undefined,
@@ -90,7 +92,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: post.title,
       description: post.excerpt,
-      images: [post.coverImage],
+      images: [previewImage],
     },
   };
 }
@@ -130,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
         '@id': `${canonicalUrl}#post`,
         headline: post.title,
         description: post.excerpt,
-        image: post.coverImage,
+        image: new URL(post.coverImage.url, SITE_URL).href,
         datePublished: post.date,
         dateModified: post.date,
         inLanguage: 'pt-BR',
@@ -180,8 +182,8 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Hero do artigo */}
       <header className="relative h-[50vh] min-h-[400px] overflow-hidden bg-brand-900">
         <img
-          src={post.coverImage}
-          alt={post.title}
+          src={post.coverImage.url}
+          alt={post.coverImage.alt}
           className="absolute inset-0 w-full h-full object-cover opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/60 to-transparent" />
@@ -228,7 +230,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {authorProfile ? (
                   <img
                     src={authorProfile.image}
-                    alt={post.author}
+                    alt={`Retrato de ${post.author}, ${authorProfile.role} na PetPoint`}
                     className="w-16 h-16 rounded-full object-cover shrink-0 shadow-md"
                     loading="lazy"
                   />

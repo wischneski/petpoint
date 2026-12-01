@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import { Reveal } from './ui/Reveal';
 import { ArrowRight } from 'lucide-react';
 import { petShopContact } from '@/features/services/contact';
+import { catImage, dogImage } from '@/lib/site-images';
 
 interface CardProps {
   image: string;
@@ -76,20 +77,20 @@ export default function PetShop() {
         <Reveal delay={100} width="100%">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4" style={{ gridTemplateRows: '260px 260px' }}>
             <div className="col-span-2 row-span-2">
-              <Card image="/images/petshop/nutricao.webp" alt="Nutrição Premium" sub="Rações & Suplementos" title="Nutrição Premium" large delay={0} />
+              <Card image="/images/petshop/nutricao.webp" alt="Ração seca para pets caindo em uma tigela azul" sub="Rações & Suplementos" title="Nutrição Premium" large delay={0} />
             </div>
-            <div><Card image="/images/petshop/caes.webp"      alt="Cães"       sub="Linha completa"         title="Cães"       delay={80}  /></div>
-            <div><Card image="/images/petshop/gatos.webp"     alt="Gatos"      sub="Linha completa"         title="Gatos"      delay={160} /></div>
-            <div><Card image="/images/petshop/acessorios.webp" alt="Acessórios" sub="Brinquedos & Conforto" title="Acessórios" delay={240} /></div>
-            <div><Card image="/images/petshop/conforto.webp"  alt="Conforto"   sub="Bem Estar Animal"       title="Conforto"   delay={320} /></div>
+            <div><Card image={dogImage.url} alt={dogImage.alt}       sub="Linha completa"         title="Cães"       delay={80}  /></div>
+            <div><Card image={catImage.url} alt={catImage.alt}      sub="Linha completa"         title="Gatos"      delay={160} /></div>
+            <div><Card image="/images/petshop/acessorios.webp" alt="Brinquedos, coleiras e escovas para pets sobre fundo azul" sub="Brinquedos & Conforto" title="Acessórios" delay={240} /></div>
+            <div><Card image="/images/petshop/conforto.webp"  alt="Bulldog francês deitado em uma cama acolchoada para cães"   sub="Bem Estar Animal"       title="Conforto"   delay={320} /></div>
           </div>
         </Reveal>
 
         <Reveal delay={350} width="100%">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4" style={{ gridTemplateRows: '200px' }}>
-            <div><Card image="/images/petshop/higiene.webp"  alt="Higiene"   sub="Banho & Cuidados"           title="Higiene"   delay={400} /></div>
-            <div><Card image="/images/petshop/pequenos.webp" alt="Exóticos"  sub="Coelhos, hamsters e mais"   title="Exóticos"  delay={480} /></div>
-            <div><Card image="/images/petshop/farmacia.webp" alt="Farmácia"  sub="Medicamentos & Vitaminas"   title="Farmácia"  delay={560} /></div>
+            <div><Card image="/images/petshop/higiene.webp"  alt="Yorkshire com a cabeça acima da espuma durante o banho"   sub="Banho & Cuidados"           title="Higiene"   delay={400} /></div>
+            <div><Card image="/images/petshop/pequenos.webp" alt="Hamster branco acomodado nas mãos de uma pessoa"  sub="Coelhos, hamsters e mais"   title="Exóticos"  delay={480} /></div>
+            <div><Card image="/images/petshop/farmacia.webp" alt="Cão pequeno em frente às prateleiras de uma farmácia veterinária"  sub="Medicamentos & Vitaminas"   title="Farmácia"  delay={560} /></div>
           </div>
         </Reveal>
 

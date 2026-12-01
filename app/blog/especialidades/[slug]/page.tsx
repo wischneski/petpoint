@@ -38,14 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: specialty.metaTitle,
       description: specialty.metaDescription,
       url: `https://www.meupetpoint.com.br/blog/especialidades/${specialty.slug}`,
-      images: [
-        {
-          url: specialty.ogImage,
-          width: 1200,
-          height: 630,
-          alt: specialty.heroAlt,
-        },
-      ],
+      images: [specialty.image],
       type: 'article',
       locale: 'pt_BR',
       siteName: 'PetPoint',
@@ -54,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: specialty.metaTitle,
       description: specialty.metaDescription,
-      images: [specialty.ogImage],
+      images: [specialty.image],
     },
     other: {
       'geo.region': 'BR-SC',
@@ -171,8 +164,8 @@ export default async function EspecialidadePage({ params }: Props) {
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <header className="relative h-[55vh] min-h-[420px] overflow-hidden bg-brand-900">
         <img
-          src={specialty.image}
-          alt={specialty.heroAlt}
+          src={specialty.image.url}
+          alt={specialty.image.alt}
           className="absolute inset-0 w-full h-full object-cover opacity-40"
           loading="eager"
         />

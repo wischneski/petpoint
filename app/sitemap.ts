@@ -84,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: post.date,
     changeFrequency: 'monthly',
     priority: 0.6,
-    ...(post.coverImage.includes('placeholder') ? {} : { images: [`${BASE_URL}${post.coverImage}`] }),
+    ...(post.coverImage.url.includes('placeholder') ? {} : { images: [`${BASE_URL}${post.coverImage.url}`] }),
   }));
 
   return [...staticRoutes, ...specialtyRoutes, ...postRoutes];

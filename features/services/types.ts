@@ -8,12 +8,13 @@
  */
 
 import type { LucideIcon } from 'lucide-react';
+import type { ImageMetadata } from '@/types';
 
 export interface ServicePillar {
   slug: string;
   title: string;
   description: string; // usado no card da home
   href: string;         // destino do botão "Explorar"
-  image: string;
+  image: ImageMetadata;
   icon: LucideIcon;
 }

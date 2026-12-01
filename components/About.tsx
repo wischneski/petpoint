@@ -57,7 +57,7 @@ export default function About() {
                   />
                   <img
                     src="/images/fachada.webp"
-                    alt="Fachada da PetPoint Clínica Veterinária em Morro da Fumaça"
+                    alt="Duas pessoas em frente à fachada da Clínica Veterinária PetPoint em Morro da Fumaça"
                     width={800}
                     height={1067}
                     loading="lazy"

@@ -90,7 +90,7 @@ function Team() {
                   >
                     <img
                       src={member.image}
-                      alt={member.name}
+                      alt={`Retrato de ${member.name}, ${member.role} na PetPoint`}
                       width={600}
                       height={800}
                       loading="lazy"

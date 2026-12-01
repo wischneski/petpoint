@@ -8,7 +8,9 @@
  *  - components/Clinica.tsx (cards com links)
  */
 
+import type { ImageMetadata } from '@/types';
 import { clinicContact } from '@/features/services/contact';
+import { specialtyImages } from './images';
 
 export interface FAQ {
   question: string;
@@ -20,13 +22,11 @@ export interface Specialty {
   title: string;
   subtitle: string;
   category: string;
-  image: string;
-  heroAlt: string;
+  image: ImageMetadata;
   author: 'vinicius' | 'larissa' | 'equipe';
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
-  ogImage: string;
   intro: string;
   whatIs: string;
   whenToSeek: string[];
@@ -41,8 +41,7 @@ export const specialties: Specialty[] = [
     title: 'Clínica Geral',
     subtitle: 'Prevenção e Diagnóstico',
     category: 'Prevenção',
-    image: '/images/clinica/clinica-geral.webp',
-    heroAlt: 'Consulta veterinária de rotina na PetPoint em Morro da Fumaça',
+    image: specialtyImages['clinica-geral'],
     author: 'equipe',
     metaTitle: 'Clínica Geral Veterinária em Morro da Fumaça | PetPoint',
     metaDescription:
@@ -56,7 +55,6 @@ export const specialties: Specialty[] = [
       'diagnóstico clínico veterinário',
       'check-up cão gato',
     ],
-    ogImage: '/images/clinica/clinica-geral.webp',
     intro:
       'A maioria dos tutores leva o pet ao veterinário só quando algo está errado. Faz sentido: enquanto o animal parece bem, parece que não há motivo para consultar. O problema é que cães e gatos escondem sinais de doença por instinto. Quando os sintomas aparecem de forma clara, o problema muitas vezes já está avançado.',
     whatIs:
@@ -101,8 +99,7 @@ export const specialties: Specialty[] = [
     title: 'Oncologia e Cirurgia',
     subtitle: 'Alta Complexidade',
     category: 'Cirurgia',
-    image: '/images/clinica/oncologia.webp',
-    heroAlt: 'Cirurgia veterinária de alta complexidade na PetPoint em Morro da Fumaça',
+    image: specialtyImages['oncologia-cirurgia'],
     author: 'vinicius',
     metaTitle: 'Oncologia Veterinária e Cirurgia de Pequenos Animais | PetPoint Morro da Fumaça',
     metaDescription:
@@ -116,7 +113,6 @@ export const specialties: Specialty[] = [
       'cirurgia pequenos animais',
       'tratamento câncer pet',
     ],
-    ogImage: '/images/clinica/oncologia.webp',
     intro:
       'Um caroço novo no pet não significa necessariamente câncer. Mas também não dá para ignorar. O Dr. Vinicius Wischneski, diretor clínico da PetPoint e especialista em oncologia e cirurgia de pequenos animais, atende casos que vão de biópsias simples a procedimentos cirúrgicos de alta complexidade.',
     whatIs:
@@ -161,8 +157,7 @@ export const specialties: Specialty[] = [
     title: 'Odontologia Veterinária',
     subtitle: 'Saúde Bucal',
     category: 'Saúde Bucal',
-    image: '/images/clinica/odontologia.webp',
-    heroAlt: 'Odontologia veterinária e limpeza dentária para pets na PetPoint',
+    image: specialtyImages['odontologia'],
     author: 'larissa',
     metaTitle: 'Odontologia Veterinária em Morro da Fumaça | Limpeza Dental para Pets | PetPoint',
     metaDescription:
@@ -176,7 +171,6 @@ export const specialties: Specialty[] = [
       'profilaxia dental veterinária',
       'extração dente cão',
     ],
-    ogImage: '/images/clinica/odontologia.webp',
     intro:
       'A maioria dos tutores não sabe que cão ou gato com hálito ruim pode estar com dor. O mau cheiro na boca do pet não é normal. É sinal de bactérias, tártaro acumulado ou infecção na gengiva. Quando não tratado, o problema vai além da boca e pode afetar coração, rins e fígado.',
     whatIs:
@@ -221,8 +215,7 @@ export const specialties: Specialty[] = [
     title: 'Vacinação',
     subtitle: 'Prevenção e Proteção',
     category: 'Prevenção',
-    image: '/images/clinica/vacinacao.webp',
-    heroAlt: 'Vacinação de cães e gatos na PetPoint em Morro da Fumaça',
+    image: specialtyImages['vacinacao'],
     author: 'equipe',
     metaTitle: 'Vacinação para Cães e Gatos em Morro da Fumaça/SC | PetPoint',
     metaDescription:
@@ -236,7 +229,6 @@ export const specialties: Specialty[] = [
       'vacina gato tríplice',
       'veterinário vacinas sc',
     ],
-    ogImage: '/images/clinica/vacinacao.webp',
     intro:
       'Vacina não é só para filhote. Muitos tutores vacinam o pet no primeiro ano de vida e depois param. O problema é que a proteção diminui com o tempo. Doenças como cinomose, parvovirose e leptospirose ainda matam cães não vacinados no Brasil todo.',
     whatIs:
@@ -280,8 +272,7 @@ export const specialties: Specialty[] = [
     title: 'RAIO-X Digital',
     subtitle: 'Diagnóstico por Imagem',
     category: 'Diagnóstico por Imagem',
-    image: '/images/clinica/raio-x.webp',
-    heroAlt: 'Raio-X digital veterinário com resultado imediato na PetPoint em Morro da Fumaça',
+    image: specialtyImages['raio-x-digital'],
     author: 'vinicius',
     metaTitle: 'Raio-X Digital Veterinário em Morro da Fumaça | Diagnóstico Rápido | PetPoint',
     metaDescription:
@@ -294,7 +285,6 @@ export const specialties: Specialty[] = [
       'radiografia veterinária sc',
       'fratura pet diagnóstico',
     ],
-    ogImage: '/images/clinica/raio-x.webp',
     intro:
       'Quando um cão cai de um lugar alto ou um gato chega mancando sem causa aparente, o raio-x é o exame que mostra o que está acontecendo por dentro. Sem ele, o veterinário trabalha com hipóteses. Com ele, o diagnóstico é preciso e o tratamento começa no caminho certo.',
     whatIs:
@@ -339,8 +329,7 @@ export const specialties: Specialty[] = [
     title: 'Ultrassonografia',
     subtitle: 'Diagnóstico por Imagem',
     category: 'Diagnóstico por Imagem',
-    image: '/images/clinica/ultrassonografia.webp',
-    heroAlt: 'Ultrassonografia veterinária para cães e gatos na PetPoint em Morro da Fumaça',
+    image: specialtyImages['ultrassonografia'],
     author: 'vinicius',
     metaTitle: 'Ultrassonografia Veterinária em Morro da Fumaça | Ultrassom Pet | PetPoint',
     metaDescription:
@@ -354,7 +343,6 @@ export const specialties: Specialty[] = [
       'ultrassom prenhez cadela',
       'órgãos internos pet exame',
     ],
-    ogImage: '/images/clinica/ultrassonografia.webp',
     intro:
       'Alguns problemas de saúde em pets não aparecem no raio-x nem no exame de sangue. Quando um gato bebe muita água e o veterinário quer ver como estão os rins, ou quando uma cadela pode estar prenha, o ultrassom é o exame que dá as respostas com segurança e sem precisar abrir o animal.',
     whatIs:
@@ -399,8 +387,7 @@ export const specialties: Specialty[] = [
     title: 'Endoscopia',
     subtitle: 'Procedimento Não Invasivo',
     category: 'Procedimento',
-    image: '/images/clinica/endoscopia.png',
-    heroAlt: 'Endoscopia veterinária para diagnóstico e remoção de corpos estranhos na PetPoint',
+    image: specialtyImages['endoscopia'],
     author: 'vinicius',
     metaTitle: 'Endoscopia Veterinária em Morro da Fumaça | Remoção de Corpo Estranho | PetPoint',
     metaDescription:
@@ -413,7 +400,6 @@ export const specialties: Specialty[] = [
       'endoscopia digestiva veterinária',
       'veterinário endoscopia sc',
     ],
-    ogImage: '/images/clinica/endoscopia.png',
     intro:
       'Cão que engoliu um brinquedo ou pedaço de osso não precisa necessariamente de cirurgia para retirar o objeto. A endoscopia consegue localizar e remover muitos corpos estranhos pelo mesmo caminho que eles entraram, sem fazer nenhum corte. Isso reduz o risco para o animal e o tempo de recuperação.',
     whatIs:
@@ -457,8 +443,7 @@ export const specialties: Specialty[] = [
     title: 'Eletroquimioterapia',
     subtitle: 'Tratamento Oncológico',
     category: 'Tratamento Oncológico',
-    image: '/images/clinica/eletroquimioterapia.png',
-    heroAlt: 'Eletroquimioterapia veterinária para tratamento de tumores na PetPoint',
+    image: specialtyImages['eletroquimioterapia'],
     author: 'vinicius',
     metaTitle: 'Eletroquimioterapia Veterinária | Tratamento de Tumor em Pets | PetPoint',
     metaDescription:
@@ -472,7 +457,6 @@ export const specialties: Specialty[] = [
       'eletroquimioterapia morro da fumaça',
       'tumor superficial pet tratamento',
     ],
-    ogImage: '/images/clinica/eletroquimioterapia.png',
     intro:
       'Nem todo tumor em pet precisa de cirurgia de remoção. E nem toda quimioterapia precisa ser injetada na veia do animal. A eletroquimioterapia é uma tecnologia que aplica o medicamento diretamente no tumor e usa pulsos elétricos para fazer o remédio entrar nas células cancerígenas com muito mais eficiência.',
     whatIs:
@@ -516,8 +500,7 @@ export const specialties: Specialty[] = [
     title: 'Urgências e Emergências',
     subtitle: 'Atendimento Rápido',
     category: 'Emergência',
-    image: '/images/clinica/urgencia.webp',
-    heroAlt: 'Atendimento de urgência e emergência veterinária na PetPoint em Morro da Fumaça',
+    image: specialtyImages['urgencias-emergencias'],
     author: 'equipe',
     metaTitle: 'Urgência e Emergência Veterinária em Morro da Fumaça | PetPoint',
     metaDescription:
@@ -530,7 +513,6 @@ export const specialties: Specialty[] = [
       'veterinário fim de semana morro da fumaça',
       'emergência cão gato',
     ],
-    ogImage: '/images/clinica/urgencia.webp',
     intro:
       'Algumas situações com pets não esperam o horário de consulta. Animal que parou de respirar direito, que foi atropelado, que ingeriu veneno ou que está convulsionando precisa de atendimento agora. A PetPoint tem equipe preparada para situações críticas.',
     whatIs:

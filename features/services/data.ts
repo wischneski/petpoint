@@ -6,6 +6,7 @@
  */
 
 import { Activity, Scissors, ShoppingBag } from 'lucide-react';
+import { serviceImages } from '@/lib/site-images';
 import type { ServicePillar } from './types';
 
 export const servicePillars: ServicePillar[] = [
@@ -14,7 +15,7 @@ export const servicePillars: ServicePillar[] = [
     title: 'Clínica Médica & Cirúrgica',
     description: 'Da prevenção a tratamentos complexos. Uma equipe preparada para diagnósticos rápidos e assertivos.',
     href: '/blog/especialidades',
-    image: '/images/services/clinica.webp',
+    image: serviceImages.clinica,
     icon: Activity,
   },
   {
@@ -22,7 +23,7 @@ export const servicePillars: ServicePillar[] = [
     title: 'Centro de Estética',
     description: 'Mais que um banho, uma renovação. Utilizamos produtos premium e técnicas que reduzem o estresse.',
     href: '/blog/estetica',
-    image: '/images/services/estetica.webp',
+    image: serviceImages.estetica,
     icon: Scissors,
   },
   {
@@ -30,7 +31,7 @@ export const servicePillars: ServicePillar[] = [
     title: 'PetShop Premium',
     description: 'Nutrição de alta performance, farmácia completa e acessórios selecionados para segurança e conforto.',
     href: '/blog/petshop',
-    image: '/images/services/petshop.webp',
+    image: serviceImages.petshop,
     icon: ShoppingBag,
   },
 ];

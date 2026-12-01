@@ -6,6 +6,8 @@
  * próprios tipos isolados, sem dependência de domínios externos.
  */
 
+import type { ImageMetadata } from '@/types';
+
 /** Pergunta frequente — usada no schema FAQPage (AEO) e na seção de FAQ do artigo */
 export interface BlogFAQ {
   question: string;
@@ -27,7 +29,7 @@ export interface BlogPostMeta {
   category: string;
   tags: string[];
   excerpt: string;
-  coverImage: string;    // path relativo ao /public: "/images/blog/..."
+  coverImage: ImageMetadata;
   readingTime: number;   // minutos estimados de leitura
   published: boolean;
   faqs?: BlogFAQ[];         // perguntas frequentes do artigo (opcional)

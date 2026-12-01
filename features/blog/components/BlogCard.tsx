@@ -26,8 +26,8 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
         {/* Cover Image */}
         <div className={`relative overflow-hidden ${featured ? 'aspect-4/3 md:aspect-auto md:h-full' : 'aspect-4/3'}`}>
           <img
-            src={post.coverImage}
-            alt={post.title}
+            src={post.coverImage.url}
+            alt={post.coverImage.alt}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
           />
