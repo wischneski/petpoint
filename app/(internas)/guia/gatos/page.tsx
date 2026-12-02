@@ -46,7 +46,7 @@ export default function GuideGatosPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <header className="bg-brand-900 text-white pt-32 pb-20 relative overflow-hidden">
+      <header className="relative overflow-hidden bg-brand-900 pb-20 pt-14 text-white lg:pt-12">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent-900/30 via-transparent to-transparent" />
         <div className="container mx-auto px-6 relative z-10">
           <nav className="flex items-center gap-2 text-white/40 text-xs mb-8">

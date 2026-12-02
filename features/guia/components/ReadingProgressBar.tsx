@@ -40,7 +40,7 @@ export function ReadingProgressBar() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent"
+      className="fixed inset-x-0 top-[calc(var(--site-header-row-height)+1px)] z-40 h-1 bg-transparent"
       role="progressbar"
       aria-label="Progresso de leitura do artigo"
       aria-valuenow={Math.round(progress)}

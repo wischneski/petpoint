@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import localFont from 'next/font/local';
 import { Great_Vibes } from 'next/font/google';
 import Script from 'next/script';
+import SiteQuickActions from '@/components/SiteQuickActions';
+import { Navbar } from '@/components/Navbar';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { clinicContact, petShopContact } from '@/features/services/contact';
 import { sitePreviewImage } from '@/lib/site-images';
@@ -314,8 +316,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body className="bg-brand-silver text-brand-gray selection:bg-accent-500 selection:text-white">
+      <body className="bg-brand-silver pb-[calc(var(--mobile-dock-height)+env(safe-area-inset-bottom))] text-brand-gray selection:bg-accent-500 selection:text-white lg:pb-0">
+        <Navbar />
         <ErrorBoundary>{children}</ErrorBoundary>
+        <SiteQuickActions />
         <Script id="analytics" strategy="afterInteractive">
           {analyticsScript}
         </Script>

@@ -6,6 +6,17 @@
 }
 
 @layer base {
+  :root {
+    --mobile-dock-height: 3.75rem;
+    --site-header-row-height: 4.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    :root {
+      --site-header-row-height: 5rem;
+    }
+  }
+
   * {
     margin: 0;
     padding: 0;
@@ -178,13 +189,10 @@
   content: none;
 }
 
-/* ─────────────────────────────────────────────
-   Hero — animações CSS puras (sem JS, sem delay de hidratação)
-   H1 renderiza imediato (LCP = FCP). Sub e CTA animam via CSS.
-   ───────────────────────────────────────────── */
 .hero-sub {
   animation: fadeSlideUp 0.5s ease-out 0.15s both;
 }
+
 .hero-cta {
   animation: fadeSlideUp 0.5s ease-out 0.35s both;
 }

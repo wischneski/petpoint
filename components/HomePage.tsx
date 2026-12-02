@@ -1,6 +1,4 @@
-import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
-import ServiceBar from '@/components/ServiceBar';
 import About from '@/components/About';
 import Services from '@/components/Services';
 import Estetica from '@/components/Estetica';
@@ -22,10 +20,8 @@ interface HomePageProps {
 export default function HomePage({ posts }: HomePageProps) {
   return (
     <>
-      <Navbar />
       <main>
         <Hero />
-        <ServiceBar />
         <About />
         <Services />
         <Estetica />

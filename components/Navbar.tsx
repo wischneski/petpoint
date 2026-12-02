@@ -1,7 +1,3 @@
-'use client';
-
-import { useState, useEffect, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
 import type { NavItem } from '@/types';
 
 const navItems: NavItem[] = [
@@ -14,44 +10,14 @@ const navItems: NavItem[] = [
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const mobileMenu = useRef<HTMLDetailsElement>(null);
-
-  const closeMobileMenu = () => {
-    if (mobileMenu.current) mobileMenu.current.open = false;
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const menu = mobileMenu.current;
-      if (e.key === 'Escape' && menu?.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${isScrolled
-        ? 'bg-white/95 backdrop-blur-md border-gray-100 py-3 shadow-sm'
-        : 'bg-transparent border-transparent py-6'
-        }`}
+      aria-label="Navegação principal"
+      className="sticky top-0 z-50 border-b border-white/10 bg-brand-900"
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
+      <div className="mx-auto flex min-h-[var(--site-header-row-height)] max-w-[100rem] items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] xl:px-12">
         {/* Logo */}
-        <a href="/" aria-label="PetPoint — Início" className="flex items-center gap-1 group">
+        <a href="/" aria-label="PetPoint — Início" className="group inline-flex min-h-11 items-center gap-1 justify-self-start">
           <div className="relative flex items-center">
             {/* Logo Construction based on image provided */}
             <span className="font-logo-script text-4xl md:text-5xl transition-colors text-accent-500 leading-none">
@@ -65,64 +31,40 @@ export function Navbar() {
             >
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
             </svg>
-            <span className={`font-sans font-bold text-2xl md:text-3xl tracking-tight uppercase transition-colors ${isScrolled ? 'text-brand-600' : 'text-white md:text-brand-600 lg:text-white'}`}>
+            <span className="font-sans text-2xl font-bold uppercase tracking-tight text-white md:text-3xl">
               Point
             </span>
           </div>
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden items-center gap-5 lg:flex xl:gap-8">
+        <div className="hidden items-center justify-center gap-5 lg:flex xl:gap-8">
           {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className={`whitespace-nowrap text-sm font-medium transition-colors ${
-                isScrolled ? 'text-brand-gray hover:text-accent-500' : 'text-white/90 hover:text-white'
-              }`}
+              className="whitespace-nowrap text-sm font-medium text-white/90 transition-colors hover:text-white"
             >
               {item.label}
             </a>
           ))}
-          <a
-            href="/contato"
-            className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold transition-all transform hover:scale-105 active:scale-95 ${isScrolled
-              ? 'bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/20'
-              : 'bg-white text-brand-900 hover:bg-brand-50'
-              }`}
-          >
-            Agendar atendimento
-          </a>
         </div>
 
-        <details ref={mobileMenu} className="group lg:hidden">
-          <summary
-            aria-label="Menu de navegação"
-            className="list-none cursor-pointer rounded-lg bg-white/95 p-2 text-brand-black shadow-sm [&::-webkit-details-marker]:hidden"
-          >
-            <Menu aria-hidden="true" className="group-open:hidden" />
-            <X aria-hidden="true" className="hidden group-open:block" />
-          </summary>
-          <div className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-6rem)] flex-col gap-3 overflow-y-auto border-t border-brand-100 bg-white px-6 py-4 shadow-lg">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={closeMobileMenu}
-                className="py-1 font-serif text-lg font-medium text-brand-black hover:text-accent-500"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="/contato"
-              onClick={closeMobileMenu}
-              className="self-start rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white"
-            >
-              Agendar atendimento
-            </a>
-          </div>
-        </details>
+        <a
+          href="/contato"
+          className="hidden min-h-11 items-center justify-self-end whitespace-nowrap rounded-lg border border-white/30 px-4 text-sm font-semibold text-white transition-colors hover:border-accent-400 hover:bg-white/5 lg:inline-flex xl:px-5"
+        >
+          Agendar atendimento
+        </a>
+
+        <a
+          href="/contato"
+          aria-label="Agendar atendimento"
+          className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-lg border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:hidden"
+        >
+          <span className="sm:hidden">Agendar</span>
+          <span className="hidden sm:inline">Agendar atendimento</span>
+        </a>
       </div>
     </nav>
   );

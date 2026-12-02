@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function SobrePage() {
   return (
     <main>
-      <header className="bg-brand-900 pb-16 pt-32 text-white">
+      <header className="bg-brand-900 pb-16 pt-14 text-white lg:pt-12">
         <div className="container mx-auto px-6">
           <h1 className="font-serif text-4xl leading-tight md:text-6xl">Sobre a PetPoint</h1>
           <p className="mt-4 max-w-xl text-lg text-white/75">

@@ -17,7 +17,7 @@ const recoveryLinks = [
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-svh place-items-center bg-brand-silver px-5 py-12 sm:px-8">
+    <main className="grid min-h-[calc(100svh-var(--site-header-row-height)-1px-var(--mobile-dock-height)-env(safe-area-inset-bottom))] place-items-center bg-brand-silver px-5 py-12 sm:px-8 lg:min-h-[calc(100svh-var(--site-header-row-height)-1px)]">
       <div className="w-full max-w-2xl rounded-3xl border border-brand-100 bg-white p-7 shadow-sm sm:p-12">
         <p className="text-sm font-semibold text-brand-700">Erro 404</p>
         <h1 className="mt-3 font-serif text-4xl leading-tight text-brand-900 sm:text-5xl">

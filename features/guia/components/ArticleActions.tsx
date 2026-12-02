@@ -129,7 +129,7 @@ function ShareButtons({ title, url }: { title: string; url: string }) {
           {instagramCopied ? <Check className="w-4 h-4" /> : <InstagramIcon className="w-4 h-4" />}
         </button>
         {instagramCopied && (
-          <span className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-brand-900 text-white text-xs px-3 py-1.5 shadow-lg">
+          <span className="absolute -top-9 right-0 whitespace-nowrap rounded-lg bg-brand-900 text-white text-xs px-3 py-1.5 shadow-lg sm:right-auto sm:left-1/2 sm:-translate-x-1/2">
             Link copiado! Cole no Story ou Direct
           </span>
         )}
@@ -151,7 +151,7 @@ export function ArticleActions({ slug, title, url }: ArticleActionsProps) {
   return (
     <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-5 py-6 border-y border-brand-100">
       <LikeButton slug={slug} />
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col items-center gap-3 sm:flex-row">
         <span className="text-xs font-semibold uppercase tracking-widest text-brand-gray/50">Compartilhar</span>
         <ShareButtons title={title} url={url} />
       </div>

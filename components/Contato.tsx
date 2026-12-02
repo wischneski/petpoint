@@ -33,7 +33,7 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
   );
 
   return (
-    <section id="contact" className={`relative overflow-hidden bg-brand-900 py-32 text-white ${standalone ? '' : 'below-fold'}`}>
+    <section id="contact" className={`relative overflow-hidden bg-brand-900 text-white ${standalone ? 'pb-32 pt-14 lg:pt-12' : 'below-fold py-32'}`}>
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-200 h-100 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(207,46,120,0.08) 0%, transparent 70%)' }}
