@@ -1,146 +1,202 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { ArrowLeft, ArrowRight, MessageCircle, PawPrint, Phone, Scissors, ShoppingBag, Stethoscope, X } from 'lucide-react';
 import { petPointServices } from '@/lib/petpoint-info';
 
 type Area = keyof typeof petPointServices;
 
-const areas: { id: Area; label: string; description: string; question: (pet: string) => string; intro: string }[] = [
-  {
-    id: 'clinica-veterinaria',
-    label: 'Clínica',
-    description: 'Percebi uma alteração no meu pet',
-    question: (pet) => `O que você percebeu de diferente com ${pet}? Se souber, conte desde quando.`,
+const areas = {
+  'clinica-veterinaria': {
+    label: 'Clínica', description: 'Percebi uma alteração no meu pet', icon: Stethoscope,
+    question: (pet: string) => `O que você percebeu de diferente com ${pet}? Se souber, conte desde quando.`,
     intro: 'Gostaria de conversar com a clínica sobre uma alteração que percebi.',
   },
-  {
-    id: 'pet-shop',
-    label: 'Loja',
-    description: 'Quero comprar ou saber sobre um produto',
+  'pet-shop': {
+    label: 'Loja', description: 'Quero comprar ou saber sobre um produto', icon: ShoppingBag,
     question: () => 'Qual produto você procura? Se souber a marca ou o tamanho, pode me contar também.',
     intro: 'Gostaria de ajuda da loja com um produto.',
   },
-  {
-    id: 'banho-e-tosa',
-    label: 'Banho e tosa',
-    description: 'Quero agendar ou consultar valores',
-    question: (pet) => `O que você tem em mente para ${pet}? Pode me dizer qual serviço quer marcar ou de qual gostaria de saber o valor.`,
+  'banho-e-tosa': {
+    label: 'Banho e tosa', description: 'Quero agendar ou consultar valores', icon: Scissors,
+    question: (pet: string) => `O que você tem em mente para ${pet}? Pode me dizer qual serviço quer marcar ou de qual gostaria de saber o valor.`,
     intro: 'Gostaria de falar com a equipe de banho e tosa.',
   },
-];
+};
 
-const fieldStyle = 'min-h-11 w-full rounded-lg border border-brand-200 bg-white px-3 py-2.5 text-base text-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700';
-const buttonStyle = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:opacity-50';
+const areaIds = Object.keys(areas) as Area[];
+const fieldStyle = 'min-h-11 w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-base text-brand-900 focus:border-brand-700 focus:outline-2 focus:outline-offset-1 focus:outline-brand-700';
 
 export default function AtendimentoChat() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const launcher = useRef<HTMLAnchorElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const form = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
   const [responsavel, setResponsavel] = useState('');
   const [pet, setPet] = useState('');
   const [areaId, setAreaId] = useState<Area | null>(null);
   const [detail, setDetail] = useState('');
-  const contentRef = useRef<HTMLDivElement>(null);
-  const shouldFocus = useRef(false);
 
-  const area = areas.find(({ id }) => id === areaId);
+  const area = areaId && areas[areaId];
   const firstName = responsavel.trim().split(/\s+/)[0];
   const petName = pet.trim();
   const prompts = [
-    'Oi! Que bom ter você aqui. Como posso chamar você?',
-    `Prazer, ${firstName}! Como seu pet se chama?`,
-    `Como podemos ajudar você e ${petName}?`,
-    area?.question(petName),
-    `Obrigada, ${firstName}. Deixei sua mensagem pronta. Dá uma olhada antes de abrir o WhatsApp.`,
+    'Oi! Que bom ter você aqui. Qual é o seu nome e o nome do seu pet?',
+    `Prazer, ${firstName}! Como podemos ajudar você e ${petName}?`,
+    area ? area.question(petName) : '',
   ];
-  const previousAnswers = [null, responsavel.trim(), petName, area?.label];
-  const inputValue = step === 0 ? responsavel : step === 1 ? pet : detail;
-  const message = area && `Oi, equipe da PetPoint! Meu nome é ${responsavel.trim()} e meu pet se chama ${petName}.\n\n${area.intro}\n\n${detail.trim()}`;
-  const whatsapp = area && message && `${petPointServices[area.id].contact.whatsapp}?${new URLSearchParams({ text: message })}`;
+  const canContinue = step === 0 ? Boolean(firstName && petName) : step === 1 ? Boolean(area) : Boolean(detail.trim());
 
   useEffect(() => {
-    if (!shouldFocus.current) return;
-    shouldFocus.current = false;
-    contentRef.current?.querySelector<HTMLElement>('input, textarea, button, [tabindex="-1"]')?.focus();
+    if (!dialog.current?.open) return;
+    const field = form.current?.querySelector<HTMLElement>('input:checked') ?? form.current?.querySelector<HTMLElement>('input, textarea');
+    field?.focus();
   }, [step]);
 
-  function goTo(next: number) {
-    shouldFocus.current = true;
-    setStep(next);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const sheet = dialog.current;
+    if (!viewport || !sheet) return;
+
+    const syncViewport = () => {
+      sheet.style.setProperty('--chat-viewport-height', `${viewport.height}px`);
+      sheet.style.setProperty('--chat-viewport-bottom', `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`);
+    };
+
+    syncViewport();
+    viewport.addEventListener('resize', syncViewport);
+    viewport.addEventListener('scroll', syncViewport);
+    return () => {
+      viewport.removeEventListener('resize', syncViewport);
+      viewport.removeEventListener('scroll', syncViewport);
+    };
+  }, []);
+
+  function openChat(event: MouseEvent<HTMLAnchorElement>) {
+    const sheet = dialog.current;
+    if (!sheet || typeof sheet.showModal !== 'function') return;
+    event.preventDefault();
+    sheet.showModal();
+    title.current?.focus();
   }
 
   function advance(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inputValue.trim()) goTo(step + 1);
-  }
+    if (!canContinue) return;
 
-  function chooseArea(id: Area) {
-    if (id !== areaId) setDetail('');
-    setAreaId(id);
-    goTo(3);
+    if (step < 2) {
+      setStep(step + 1);
+      return;
+    }
+
+    if (!areaId || !area) return;
+    const message = `Oi, equipe da PetPoint! Meu nome é ${responsavel.trim()} e meu pet se chama ${petName}.\n\n${area.intro}\n\n${detail.trim()}`;
+    const whatsapp = petPointServices[areaId].contact.whatsapp;
+    window.location.assign(`${whatsapp}?${new URLSearchParams({ text: message })}`);
   }
 
   return (
-    <section id="chat-atendimento" aria-labelledby="chat-atendimento-titulo" className="scroll-mt-28 bg-brand-50 px-4 py-8 sm:px-6 sm:py-12">
-      <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
-        <div className="bg-brand-900 px-5 py-4 text-white sm:px-7">
-          <h2 id="chat-atendimento-titulo" className="font-serif text-2xl">Fale com a PetPoint</h2>
-        </div>
-        <div className="grid gap-4 p-4 sm:p-6">
-          <div aria-live="polite" aria-atomic="true" className="grid gap-3">
-            {previousAnswers[step] && (
-              <p className="max-w-[90%] justify-self-end break-words whitespace-pre-wrap rounded-xl rounded-tr-sm bg-brand-900 px-4 py-2.5 text-sm leading-relaxed text-white">
-                {previousAnswers[step]}
-              </p>
-            )}
-            <p className="max-w-[90%] justify-self-start rounded-xl rounded-tl-sm bg-brand-50 px-4 py-2.5 text-sm leading-relaxed text-brand-900 sm:text-base">
-              {prompts[step]}
-            </p>
-          </div>
+    <>
+      <a
+        ref={launcher}
+        href="/contato#agendamento"
+        onClick={openChat}
+        aria-label="Abrir atendimento pelo WhatsApp"
+        aria-haspopup="dialog"
+        aria-controls="chat-atendimento"
+        className="fixed right-[max(0.875rem,env(safe-area-inset-right))] bottom-[calc(var(--mobile-dock-height)+env(safe-area-inset-bottom)+0.875rem)] z-40 grid size-13 place-items-center rounded-full bg-[#087f47] text-white shadow-lg transition-colors hover:bg-[#066a3b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087f47] lg:right-6 lg:bottom-6 lg:size-14"
+      >
+        <span aria-hidden="true" className="relative size-7">
+          <MessageCircle className="absolute inset-0 size-7" />
+          <Phone className="absolute top-2 left-2 size-3" />
+        </span>
+      </a>
 
-          <div ref={contentRef}>
-            {step === 2 ? (
-              <div className="grid gap-2 sm:grid-cols-3">
-                {areas.map(({ id, label, description }) => (
-                  <button key={id} type="button" onClick={() => chooseArea(id)} className="min-h-12 rounded-lg border border-brand-200 px-3 py-2.5 text-left text-brand-900 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
-                    <span className="block text-sm font-semibold">{label}</span>
-                    <span className="block text-xs leading-snug text-brand-gray">{description}</span>
-                  </button>
-                ))}
+      <dialog
+        ref={dialog}
+        id="chat-atendimento"
+        aria-labelledby="chat-atendimento-titulo"
+        onClose={() => launcher.current?.focus()}
+        onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+        className="fixed inset-auto bottom-[var(--chat-viewport-bottom,0px)] left-0 m-0 max-h-[calc(var(--chat-viewport-height,100dvh)-0.75rem)] w-full max-w-none overflow-hidden rounded-t-[1.75rem] bg-transparent p-0 text-brand-900 shadow-2xl backdrop:bg-brand-900/55 motion-safe:open:animate-[atendimento-entrar_180ms_ease-out] sm:bottom-[calc(var(--chat-viewport-bottom,0px)+1.5rem)] sm:left-auto sm:right-6 sm:w-104 sm:rounded-[1.75rem]"
+      >
+        <div className="flex max-h-[inherit] flex-col bg-white">
+          <header className="shrink-0 bg-brand-900 px-5 pb-4 pt-4 text-white sm:px-6">
+            <div className="flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-accent-300" aria-hidden="true">
+                <PawPrint className="size-5" />
+              </span>
+              <h2 ref={title} id="chat-atendimento-titulo" tabIndex={-1} className="flex-1 font-serif text-xl leading-tight focus:outline-none sm:text-2xl">Fale com a PetPoint</h2>
+              <button type="button" aria-label="Fechar atendimento" onClick={() => dialog.current?.close()} className="grid size-11 shrink-0 place-items-center rounded-full text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white">
+                <X aria-hidden="true" className="size-5" />
+              </button>
+            </div>
+            <div className="mt-3 flex items-center gap-3">
+              <div role="progressbar" aria-label="Progresso do atendimento" aria-valuemin={0} aria-valuemax={3} aria-valuenow={step + 1} className="flex flex-1 gap-1.5">
+                {[0, 1, 2].map((part) => <span key={part} aria-hidden="true" className={`h-1 flex-1 rounded-full ${part <= step ? 'bg-accent-400' : 'bg-white/20'}`} />)}
               </div>
-            ) : step === 4 && whatsapp ? (
-              <div className="grid gap-3">
-                <div tabIndex={-1} className="min-w-0 break-words whitespace-pre-wrap rounded-lg border border-brand-100 px-4 py-3 text-sm text-brand-900">
-                  {message}
+              <span className="text-xs tabular-nums text-white/80" aria-hidden="true">{step + 1} de 3</span>
+            </div>
+          </header>
+
+          <form ref={form} onSubmit={advance} className="flex min-h-0 flex-col">
+            <div className="grid gap-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+              <p aria-live="polite" className="w-fit max-w-full wrap-anywhere rounded-2xl rounded-tl-sm bg-brand-50 px-4 py-3 text-sm leading-relaxed text-brand-900">{prompts[step]}</p>
+
+              {step === 0 && (
+                <div className="grid gap-3">
+                  <label className="grid gap-1 text-sm font-semibold">Seu nome
+                    <input value={responsavel} onChange={(event) => setResponsavel(event.target.value)} autoComplete="name" autoCapitalize="words" required maxLength={60} className={fieldStyle} />
+                  </label>
+                  <label className="grid gap-1 text-sm font-semibold">Nome do pet
+                    <input value={pet} onChange={(event) => setPet(event.target.value)} autoComplete="off" autoCapitalize="words" required maxLength={60} className={fieldStyle} />
+                  </label>
                 </div>
-                <a href={whatsapp} target="_blank" rel="noreferrer" className={`${buttonStyle} justify-self-start`}>Continuar no WhatsApp</a>
-                <p className="text-sm text-brand-gray">A recepção recebe o pedido quando você enviar a mensagem na conversa.</p>
-              </div>
-            ) : (
-              <form key={step} action="/contato#agendamento" onSubmit={advance} className="grid gap-2">
-                <label htmlFor="resposta-atendimento" className="text-sm font-semibold text-brand-900">
-                  {step === 0 ? 'Seu nome' : step === 1 ? 'Nome do pet' : 'Sua resposta'}
+              )}
+
+              {step === 1 && (
+                <fieldset className="grid gap-2">
+                  <legend className="sr-only">Área de atendimento</legend>
+                  {areaIds.map((id) => {
+                    const { label, description, icon: Icon } = areas[id];
+                    return (
+                      <label key={id} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-brand-200 px-3 py-2 hover:bg-brand-50 has-checked:border-brand-700 has-checked:bg-brand-50">
+                        <Icon aria-hidden="true" className="size-5 shrink-0 text-brand-700" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold">{label}</span>
+                          <span className="block text-xs leading-snug text-brand-gray">{description}</span>
+                        </span>
+                        <input type="radio" name="area-atendimento" value={id} checked={areaId === id} onChange={() => { setAreaId(id); setDetail(''); }} required className="size-4 shrink-0 accent-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700" />
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              )}
+
+              {step === 2 && (
+                <label className="grid gap-1 text-sm font-semibold">Sua resposta
+                  <textarea value={detail} onChange={(event) => setDetail(event.target.value)} required rows={3} maxLength={500} className={`${fieldStyle} resize-y`} />
                 </label>
-                <div className="flex flex-col items-start gap-2 sm:flex-row">
-                  {step === 3 ? (
-                    <textarea id="resposta-atendimento" value={detail} onChange={(event) => setDetail(event.target.value)} required rows={2} maxLength={500} className={`${fieldStyle} resize-y`} />
-                  ) : (
-                    <input id="resposta-atendimento" type="text" value={inputValue} onChange={(event) => (step === 0 ? setResponsavel : setPet)(event.target.value)} autoComplete={step === 0 ? 'name' : 'off'} autoCapitalize="words" required maxLength={60} className={fieldStyle} />
-                  )}
-                  <button type="submit" disabled={!inputValue.trim()} className={`${buttonStyle} w-full shrink-0 sm:w-auto`}>Continuar</button>
-                </div>
-              </form>
-            )}
-          </div>
+              )}
+            </div>
 
-          {step > 0 && (
-            <button type="button" onClick={() => goTo(step - 1)} className="min-h-11 justify-self-start text-sm font-semibold text-brand-700 underline-offset-4 hover:underline">
-              {step === 4 ? 'Editar resposta' : 'Voltar'}
-            </button>
-          )}
-          <noscript>
-            <p className="text-sm"><a href="/contato#agendamento" className="underline">Ver os canais de atendimento da PetPoint</a></p>
-          </noscript>
+            <footer className="grid shrink-0 gap-2 border-t border-brand-100 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-4">
+              <div className="flex items-center gap-3">
+                {step > 0 && (
+                  <button type="button" onClick={() => setStep(step - 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-700">
+                    <ArrowLeft aria-hidden="true" className="size-4" />Voltar
+                  </button>
+                )}
+                <button type="submit" disabled={!canContinue} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:bg-brand-200 disabled:text-brand-700">
+                  Continuar <ArrowRight aria-hidden="true" className="size-4" />
+                </button>
+              </div>
+              {step === 2 && <p className="text-center text-xs text-brand-gray">Você envia a mensagem pela conversa no WhatsApp.</p>}
+            </footer>
+          </form>
         </div>
-      </div>
-    </section>
+      </dialog>
+    </>
   );
 }

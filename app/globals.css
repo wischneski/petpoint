@@ -5,6 +5,11 @@
   font-family: var(--font-great-vibes), sans-serif;
 }
 
+@keyframes atendimento-entrar {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @layer base {
   :root {
     --mobile-dock-height: 3.75rem;
@@ -32,6 +37,10 @@
     background-color: #ffffff;
     color: #333333;
     line-height: 1.6;
+  }
+
+  body:has(#chat-atendimento[open]) {
+    overflow: hidden;
   }
 
   ::-webkit-scrollbar {
