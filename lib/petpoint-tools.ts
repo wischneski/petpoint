@@ -1,7 +1,32 @@
 import { petPointAddress, petPointHours, petPointPages, petPointServices, siteOrigin } from '@/lib/petpoint-info';
 
-const serviceSlugs = Object.keys(petPointServices);
+const serviceSlugs = Object.keys(petPointServices) as (keyof typeof petPointServices)[];
 const readOnly = { readOnlyHint: true, openWorldHint: false };
+
+export const petPointBusinessInfo = {
+  nome: 'PetPoint',
+  endereco: petPointAddress,
+  horariosRegulares: petPointHours,
+  paginas: petPointPages,
+  areas: serviceSlugs,
+};
+
+export const petPointServiceInfo = Object.fromEntries(serviceSlugs.map((area) => {
+  const service = petPointServices[area];
+  return [area, {
+    nome: service.name,
+    descricao: service.description,
+    pagina: `${siteOrigin}/${area}`,
+    telefone: service.contact.display,
+    whatsapp: service.contact.whatsapp,
+    comoConsultarValores: service.pricingWhatsapp,
+  }];
+}));
+
+export const petPointToolErrors = {
+  business: 'Esta ferramenta não recebe parâmetros.',
+  service: `Escolha ${serviceSlugs.join(', ')} no campo area.`,
+};
 
 export const petPointTools = [
   {
@@ -10,15 +35,8 @@ export const petPointTools = [
     inputSchema: { type: 'object' as const, properties: {}, additionalProperties: false },
     annotations: readOnly,
     execute(input: Record<string, unknown> = {}) {
-      if (Object.keys(input).length) throw new Error('Esta ferramenta não recebe parâmetros.');
-
-      return {
-        nome: 'PetPoint',
-        endereco: petPointAddress,
-        horariosRegulares: petPointHours,
-        paginas: petPointPages,
-        areas: serviceSlugs,
-      };
+      if (Object.keys(input).length) throw new Error(petPointToolErrors.business);
+      return petPointBusinessInfo;
     },
   },
   {
@@ -33,19 +51,11 @@ export const petPointTools = [
     annotations: readOnly,
     execute(input: Record<string, unknown>) {
       const { area } = input;
-      if (Object.keys(input).length !== 1 || typeof area !== 'string' || !Object.hasOwn(petPointServices, area)) {
-        throw new Error('Escolha clinica-veterinaria, pet-shop ou banho-e-tosa no campo area.');
+      if (Object.keys(input).length !== 1 || typeof area !== 'string' || !Object.hasOwn(petPointServiceInfo, area)) {
+        throw new Error(petPointToolErrors.service);
       }
 
-      const service = petPointServices[area as keyof typeof petPointServices];
-      return {
-        nome: service.name,
-        descricao: service.description,
-        pagina: `${siteOrigin}/${area}`,
-        telefone: service.contact.display,
-        whatsapp: service.contact.whatsapp,
-        comoConsultarValores: service.pricingWhatsapp,
-      };
+      return petPointServiceInfo[area];
     },
   },
 ];

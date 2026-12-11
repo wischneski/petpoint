@@ -1,27 +1,45 @@
-'use client';
+import { petPointBusinessInfo, petPointServiceInfo, petPointToolErrors, petPointTools } from '@/lib/petpoint-tools';
 
-import { useEffect } from 'react';
-import { petPointTools } from '@/lib/petpoint-tools';
+const publicTools = JSON.stringify({
+  definitions: petPointTools.map(({ name, description, inputSchema, annotations }) => ({
+    name, description, inputSchema, annotations,
+  })),
+  business: petPointBusinessInfo,
+  services: petPointServiceInfo,
+  errors: petPointToolErrors,
+}).replace(/</g, '\\u003c');
 
-type ModelContext = {
-  registerTool(tool: (typeof petPointTools)[number]): unknown;
-};
+// Run during HTML parsing so agent discovery does not depend on React or a fetched script.
+const registrationScript = `(() => {
+  const context = typeof document.modelContext?.registerTool === 'function'
+    ? document.modelContext
+    : navigator.modelContext;
+  if (typeof context?.registerTool !== 'function') return;
 
-const registeredContexts = new WeakSet<ModelContext>();
+  const { definitions, business, services, errors } = ${publicTools};
+  const callbacks = {
+    obter_informacoes_petpoint(input = {}) {
+      if (Object.keys(input).length) throw new Error(errors.business);
+      return business;
+    },
+    consultar_servico_petpoint(input = {}) {
+      if (Object.keys(input).length !== 1 || typeof input.area !== 'string' || !Object.hasOwn(services, input.area)) {
+        throw new Error(errors.service);
+      }
+      return services[input.area];
+    },
+  };
+
+  const registered = Promise.all(definitions.map(async (definition) => {
+    try {
+      await context.registerTool({ ...definition, execute: callbacks[definition.name] });
+    } catch (error) {
+      console.warn('Falha no registro WebMCP de ' + definition.name, error);
+    }
+  }));
+  context.waitForToolsUntil?.(registered);
+})();`;
 
 export default function PetPointWebMcp() {
-  useEffect(() => {
-    const modelContext = (document as Document & { modelContext?: ModelContext }).modelContext
-      ?? (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
-    if (typeof modelContext?.registerTool !== 'function' || registeredContexts.has(modelContext)) return;
-
-    registeredContexts.add(modelContext);
-    for (const tool of petPointTools) {
-      void (async () => modelContext.registerTool(tool))().catch((error: unknown) => {
-        console.warn(`Falha ao registrar a ferramenta WebMCP ${tool.name}.`, error);
-      });
-    }
-  }, []);
-
-  return null;
+  return <script id="petpoint-webmcp" dangerouslySetInnerHTML={{ __html: registrationScript }} />;
 }

@@ -24,9 +24,9 @@ export default function LegalPage() {
             <p className="mt-2"><strong>Endereço</strong> {petPointAddress}</p>
             <p className="mt-2"><a href="/sobre" className="font-medium text-brand-700 underline underline-offset-4">Conheça a PetPoint e a equipe</a></p>
           </section>
-          <section aria-labelledby="atendimento">
-            <h2 id="atendimento" className="mb-2 text-xl font-semibold text-brand-900">Consultas, serviços e produtos</h2>
-            <p>Confirme valores, disponibilidade de produtos, horários e condições de atendimento diretamente com a equipe. Os artigos do Guia do Tutor são materiais educativos e a avaliação de cada pet é feita pela equipe veterinária.</p>
+          <section aria-labelledby="termos-de-uso">
+            <h2 id="termos-de-uso" className="mb-2 text-xl font-semibold text-brand-900">Termos de uso</h2>
+            <p>Use este site para conhecer os serviços da PetPoint, consultar materiais educativos e localizar os canais de atendimento. Confirme valores, disponibilidade de produtos, horários e condições de atendimento diretamente com a equipe. A avaliação de cada pet é feita pela equipe veterinária.</p>
           </section>
           <section aria-labelledby="privacidade">
             <h2 id="privacidade" className="mb-2 text-xl font-semibold text-brand-900">Privacidade na navegação e no contato</h2>

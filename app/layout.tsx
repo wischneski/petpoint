@@ -309,6 +309,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <meta name="theme-color" content="#CF2E78" />
         {webMcpTrialToken && <meta httpEquiv="origin-trial" content={webMcpTrialToken} />}
+        <PetPointWebMcp />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -324,7 +325,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar />
         <ErrorBoundary>{children}</ErrorBoundary>
         <SiteQuickActions />
-        <PetPointWebMcp />
         <Script id="analytics" strategy="afterInteractive">
           {analyticsScript}
         </Script>
