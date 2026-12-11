@@ -5,6 +5,7 @@ import { Great_Vibes } from 'next/font/google';
 import Script from 'next/script';
 import SiteQuickActions from '@/components/SiteQuickActions';
 import { Navbar } from '@/components/Navbar';
+import PetPointWebMcp from '@/components/PetPointWebMcp';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { clinicContact, petShopContact } from '@/features/services/contact';
 import { sitePreviewImage } from '@/lib/site-images';
@@ -301,10 +302,13 @@ const analyticsScript = `(function(){var loaded=false;function boot(){if(loaded)
 setTimeout(boot,5000);})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const webMcpTrialToken = process.env.WEBMCP_ORIGIN_TRIAL_TOKEN;
+
   return (
     <html lang="pt-BR" className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
       <head>
         <meta name="theme-color" content="#CF2E78" />
+        {webMcpTrialToken && <meta httpEquiv="origin-trial" content={webMcpTrialToken} />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -320,6 +324,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar />
         <ErrorBoundary>{children}</ErrorBoundary>
         <SiteQuickActions />
+        <PetPointWebMcp />
         <Script id="analytics" strategy="afterInteractive">
           {analyticsScript}
         </Script>

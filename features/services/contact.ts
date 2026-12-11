@@ -10,3 +10,6 @@ function contactPhone(display: string) {
 
 export const clinicContact = contactPhone('(48) 99912-0084');
 export const petShopContact = contactPhone('(48) 99955-6555');
+
+export const clinicPricingWhatsapp = `${clinicContact.whatsapp}?text=${encodeURIComponent('Olá! Gostaria de consultar os valores de consultas e serviços veterinários da PetPoint.')}`;
+export const petShopPricingWhatsapp = `${petShopContact.whatsapp}?text=${encodeURIComponent('Olá! Gostaria de consultar os valores de produtos ou de banho e tosa na PetPoint.')}`;

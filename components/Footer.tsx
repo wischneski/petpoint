@@ -92,6 +92,11 @@ export default function Footer() {
         </div>
 
         <div className="text-center text-white/30 text-sm pt-8 border-t border-white/6">
+          <nav aria-label="Informações institucionais" className="mb-3 flex flex-wrap justify-center gap-x-5 text-white/70">
+            <a href="/sobre" className="inline-flex min-h-11 items-center hover:underline">Sobre a PetPoint</a>
+            <a href="/contato" className="inline-flex min-h-11 items-center hover:underline">Contato</a>
+            <a href="/informacoes-legais" className="inline-flex min-h-11 items-center hover:underline">Informações legais e privacidade</a>
+          </nav>
           <p>&copy; {new Date().getFullYear()} PetPoint Clínica Veterinária & Estética. Todos os direitos reservados.</p>
         </div>
       </div>

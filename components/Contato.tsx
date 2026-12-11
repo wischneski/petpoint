@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { clinicContact, petShopContact } from '@/features/services/contact';
+import { clinicContact, clinicPricingWhatsapp, petShopContact, petShopPricingWhatsapp } from '@/features/services/contact';
 import { Reveal } from './ui/Reveal';
 import { Phone, MapPin, Clock, MessageCircle, ArrowUpRight } from 'lucide-react';
 
@@ -218,6 +218,15 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
         </div>
 
         {!standalone && <Reveal delay={500} width="100%">{contactActions}</Reveal>}
+
+        <div className="mt-5 flex flex-wrap justify-center gap-x-6 text-sm font-semibold text-accent-300">
+          <a href={clinicPricingWhatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
+            Consultar valores da clínica pelo WhatsApp
+          </a>
+          <a href={petShopPricingWhatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
+            Consultar valores do pet shop e banho e tosa pelo WhatsApp
+          </a>
+        </div>
 
       </div>
     </section>
