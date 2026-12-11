@@ -10,6 +10,7 @@ import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
 import Insta from '@/components/Insta';
 import Contato from '@/components/Contato';
+import AtendimentoChat from '@/components/AtendimentoChat';
 import Footer from '@/components/Footer';
 import type { GuidePostMeta } from '@/features/guia/types';
 import { petPointServices } from '@/lib/petpoint-info';
@@ -28,6 +29,7 @@ export default function HomePage({ posts }: HomePageProps) {
           <a href="/contato" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Contato</a>
           <a href="/informacoes-legais" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Termos de uso e privacidade</a>
         </nav>
+        <AtendimentoChat />
         <form
           action="/contato/canal"
           method="get"

@@ -115,6 +115,11 @@ export default function SiteQuickActions() {
         <div className="absolute right-0 bottom-full mb-3 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-brand-100 bg-white text-brand-900 shadow-xl">
           <p className="px-4 pt-3 text-sm font-semibold">Escolha o atendimento</p>
           <ul className="grid gap-1 p-2">
+            <li>
+              <a href="/contato#chat-atendimento" className="flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold hover:bg-brand-50" onClick={() => { if (whatsappMenu.current) whatsappMenu.current.open = false; }}>
+                Preparar mensagem
+              </a>
+            </li>
             {whatsappChannels.map(({ name, contact }) => (
               <li key={name}>
                 <a

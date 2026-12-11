@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Contato from '@/components/Contato';
+import AtendimentoChat from '@/components/AtendimentoChat';
 import { sitePreviewImage } from '@/lib/site-images';
 
 const url = 'https://www.meupetpoint.com.br/contato';
@@ -18,6 +19,7 @@ export default function ContatoPage() {
   return (
     <main>
       <Contato standalone />
+      <AtendimentoChat />
     </main>
   );
 }
