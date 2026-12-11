@@ -7,6 +7,16 @@ const nextConfig = {
     unoptimized: true,
   },
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'meupetpoint[.]com[.]br' }],
+        destination: 'https://www.meupetpoint.com.br/:path*',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 const withMDX = createMDX({
