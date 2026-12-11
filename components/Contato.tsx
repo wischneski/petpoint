@@ -12,19 +12,21 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
   const contactActions = (
     <div id="agendamento" className={`${standalone ? 'mb-12' : 'mt-14'} flex scroll-mt-28 flex-wrap justify-center gap-4`}>
       <a
+        id="whatsapp-clinica"
         href={clinicContact.whatsapp}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-3 px-6 sm:px-10 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-xl shadow-accent-500/25"
+        className="inline-flex scroll-mt-28 items-center gap-3 px-6 sm:px-10 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-xl shadow-accent-500/25"
       >
         <MessageCircle className="w-5 h-5 shrink-0" />
         WhatsApp da Clínica
       </a>
       <a
+        id="whatsapp-loja"
         href={petShopContact.whatsapp}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-3 px-6 sm:px-10 py-4 border border-white/25 text-white hover:bg-white/10 font-semibold rounded-full transition-colors"
+        className="inline-flex scroll-mt-28 items-center gap-3 px-6 sm:px-10 py-4 border border-white/25 text-white hover:bg-white/10 font-semibold rounded-full transition-colors"
       >
         <MessageCircle className="w-5 h-5 shrink-0" />
         WhatsApp do Pet Shop e Banho e Tosa
