@@ -4,13 +4,14 @@ import { homeDiscoveryLinks, homeMarkdown, markdownContentType, prefersMarkdown 
 export function proxy(request: NextRequest) {
   // Some CDNs ignore Vary: Accept. Keep the negotiation at the origin.
   const headers = {
-    Vary: 'Accept',
+    Vary: 'Accept, Sec-Fetch-Mode',
     Link: homeDiscoveryLinks,
     'Cache-Control': 'private, no-store',
   };
 
   if (
     (request.method === 'GET' || request.method === 'HEAD')
+    && request.headers.get('sec-fetch-mode') !== 'navigate'
     && !request.headers.has('rsc')
     && prefersMarkdown(request.headers.get('accept') ?? '')
   ) {

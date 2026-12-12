@@ -28,7 +28,7 @@
 
 ## Sobre a PetPoint
 - [Sobre a PetPoint e a equipe](https://www.meupetpoint.com.br/sobre)
-- [Informações legais e privacidade](https://www.meupetpoint.com.br/informacoes-legais)
+- [Termos de uso e privacidade](https://www.meupetpoint.com.br/privacidade)
 
 ## Localização
 - [Contato, horários e localização](https://www.meupetpoint.com.br/contato)

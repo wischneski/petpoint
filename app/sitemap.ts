@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}/contato`,
     },
     {
-      url: `${BASE_URL}/informacoes-legais`,
+      url: `${BASE_URL}/privacidade`,
     },
   ];
 

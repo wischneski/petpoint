@@ -4,7 +4,7 @@ import { InstagramIcon } from './ui/InstagramIcon';
 
 export default function Footer() {
   return (
-    <footer className="relative bg-brand-900 text-white pt-24 pb-12 z-10 below-fold overflow-hidden">
+    <footer className="relative bg-brand-900 text-white pt-24 pb-12 z-10 overflow-hidden">
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-225 h-137.5 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse at bottom, rgba(207,46,120,0.45) 0%, rgba(207,46,120,0.20) 35%, rgba(207,46,120,0.06) 60%, transparent 80%)' }}
@@ -21,12 +21,18 @@ export default function Footer() {
               Não espere uma emergência para conhecer a melhor estrutura da região.
             </p>
           </div>
-          <a
-            href={clinicContact.whatsapp}
-            className="whitespace-nowrap bg-brand-600 hover:bg-brand-500 text-white px-10 py-5 rounded-full font-bold text-lg transition-all transform hover:-translate-y-1 shadow-2xl shadow-brand-900/50"
+          <form
+            action={clinicContact.whatsapp}
+            method="get"
+            {...{
+              toolname: 'abrir_whatsapp_checkup_petpoint',
+              tooldescription: 'Abre o WhatsApp da clínica da PetPoint para solicitar um check-up.',
+            }}
           >
-            AGENDAR CHECK-UP
-          </a>
+            <button type="submit" className="whitespace-nowrap bg-brand-600 hover:bg-brand-500 text-white px-10 py-5 rounded-full font-bold text-lg transition-all transform hover:-translate-y-1 shadow-2xl shadow-brand-900/50">
+              AGENDAR CHECK-UP
+            </button>
+          </form>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
@@ -93,9 +99,9 @@ export default function Footer() {
 
         <div className="text-center text-white/30 text-sm pt-8 border-t border-white/6">
           <nav aria-label="Informações institucionais" className="mb-3 flex flex-wrap justify-center gap-x-5 text-white/70">
-            <a href="/sobre" className="inline-flex min-h-11 items-center hover:underline">Sobre a PetPoint</a>
+            <a href="/sobre" className="inline-flex min-h-11 items-center hover:underline">Sobre</a>
             <a href="/contato" className="inline-flex min-h-11 items-center hover:underline">Contato</a>
-            <a href="/informacoes-legais" className="inline-flex min-h-11 items-center hover:underline">Informações legais e privacidade</a>
+            <a href="/privacidade" className="inline-flex min-h-11 items-center hover:underline">Termos de uso e privacidade</a>
           </nav>
           <p>&copy; {new Date().getFullYear()} PetPoint Clínica Veterinária & Estética. Todos os direitos reservados.</p>
         </div>

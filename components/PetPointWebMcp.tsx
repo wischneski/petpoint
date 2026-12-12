@@ -37,7 +37,9 @@ const registrationScript = `(() => {
       console.warn('Falha no registro WebMCP de ' + definition.name, error);
     }
   }));
-  context.waitForToolsUntil?.(registered);
+  if (typeof context.waitForToolsUntil === 'function') {
+    context.waitForToolsUntil(registered);
+  }
 })();`;
 
 export default function PetPointWebMcp() {

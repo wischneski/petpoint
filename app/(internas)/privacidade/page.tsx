@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url, type: 'website' },
 };
 
-export default function LegalPage() {
+export default function PrivacyPage() {
   return (
     <main className="bg-brand-silver px-6 pb-20 pt-14 lg:pt-12">
       <div className="mx-auto max-w-3xl">

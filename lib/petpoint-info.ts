@@ -34,5 +34,5 @@ export const petPointPages = {
   sobre: { label: 'Sobre a PetPoint', url: `${siteOrigin}/sobre` },
   contato: { label: 'Contato e localização', url: `${siteOrigin}/contato` },
   guia: { label: 'Guia do Tutor', url: `${siteOrigin}/guia` },
-  legal: { label: 'Informações legais e privacidade', url: `${siteOrigin}/informacoes-legais` },
+  legal: { label: 'Termos de uso e privacidade', url: `${siteOrigin}/privacidade` },
 };
