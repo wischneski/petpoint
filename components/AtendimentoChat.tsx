@@ -32,6 +32,7 @@ export default function AtendimentoChat() {
   const launcher = useRef<HTMLAnchorElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const form = useRef<HTMLFormElement>(null);
+  const conversation = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
   const [responsavel, setResponsavel] = useState('');
   const [pet, setPet] = useState('');
@@ -42,16 +43,18 @@ export default function AtendimentoChat() {
   const firstName = responsavel.trim().split(/\s+/)[0];
   const petName = pet.trim();
   const prompts = [
-    'Oi! Que bom ter você aqui. Qual é o seu nome e o nome do seu pet?',
-    `Prazer, ${firstName}! Como podemos ajudar você e ${petName}?`,
+    'Oi! Que bom ter você aqui. Como posso chamar você?',
+    `Prazer, ${firstName}! Como seu pet se chama?`,
+    `Como podemos ajudar você e ${petName}?`,
     area ? area.question(petName) : '',
   ];
-  const canContinue = step === 0 ? Boolean(firstName && petName) : step === 1 ? Boolean(area) : Boolean(detail.trim());
+  const answers = [responsavel.trim(), petName, area?.label];
+  const canContinue = step === 0 ? Boolean(firstName) : step === 1 ? Boolean(petName) : Boolean(detail.trim() && area);
 
   useEffect(() => {
     if (!dialog.current?.open) return;
-    const field = form.current?.querySelector<HTMLElement>('input:checked') ?? form.current?.querySelector<HTMLElement>('input, textarea');
-    field?.focus();
+    form.current?.querySelector<HTMLElement>('input, textarea, [data-chat-choice]')?.focus({ preventScroll: true });
+    if (conversation.current) conversation.current.scrollTop = conversation.current.scrollHeight;
   }, [step]);
 
   useEffect(() => {
@@ -90,10 +93,16 @@ export default function AtendimentoChat() {
       return;
     }
 
-    if (!areaId || !area) return;
+    if (step !== 3 || !areaId || !area) return;
     const message = `Oi, equipe da PetPoint! Meu nome é ${responsavel.trim()} e meu pet se chama ${petName}.\n\n${area.intro}\n\n${detail.trim()}`;
     const whatsapp = petPointServices[areaId].contact.whatsapp;
     window.location.assign(`${whatsapp}?${new URLSearchParams({ text: message })}`);
+  }
+
+  function chooseArea(id: Area) {
+    if (areaId !== id) setDetail('');
+    setAreaId(id);
+    setStep(3);
   }
 
   return (
@@ -119,9 +128,9 @@ export default function AtendimentoChat() {
         aria-labelledby="chat-atendimento-titulo"
         onClose={() => launcher.current?.focus()}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
-        className="fixed inset-auto bottom-[var(--chat-viewport-bottom,0px)] left-0 m-0 max-h-[calc(var(--chat-viewport-height,100dvh)-0.75rem)] w-full max-w-none overflow-hidden rounded-t-[1.75rem] bg-transparent p-0 text-brand-900 shadow-2xl backdrop:bg-brand-900/55 motion-safe:open:animate-[atendimento-entrar_180ms_ease-out] sm:bottom-[calc(var(--chat-viewport-bottom,0px)+1.5rem)] sm:left-auto sm:right-6 sm:w-104 sm:rounded-[1.75rem]"
+        className="fixed inset-auto bottom-[var(--chat-viewport-bottom,0px)] left-0 m-0 max-h-[calc(var(--chat-viewport-height,100dvh)-0.75rem)] w-full max-w-none overflow-hidden rounded-t-[1.75rem] bg-transparent p-0 text-brand-900 shadow-2xl backdrop:bg-brand-900/55 motion-safe:open:animate-[atendimento-entrar_180ms_ease-out] sm:bottom-[calc(var(--chat-viewport-bottom,0px)+1.5rem)] sm:left-auto sm:right-6 sm:max-h-[calc(var(--chat-viewport-height,100dvh)-2.25rem)] sm:w-104 sm:rounded-[1.75rem]"
       >
-        <div className="flex max-h-[inherit] flex-col bg-white">
+        <div className="flex h-[32rem] max-h-[inherit] flex-col bg-white">
           <header className="shrink-0 bg-brand-900 px-5 pb-4 pt-4 text-white sm:px-6">
             <div className="flex items-center gap-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-accent-300" aria-hidden="true">
@@ -133,66 +142,65 @@ export default function AtendimentoChat() {
               </button>
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <div role="progressbar" aria-label="Progresso do atendimento" aria-valuemin={0} aria-valuemax={3} aria-valuenow={step + 1} className="flex flex-1 gap-1.5">
-                {[0, 1, 2].map((part) => <span key={part} aria-hidden="true" className={`h-1 flex-1 rounded-full ${part <= step ? 'bg-accent-400' : 'bg-white/20'}`} />)}
+              <div role="progressbar" aria-label="Progresso do atendimento" aria-valuemin={0} aria-valuemax={prompts.length} aria-valuenow={step + 1} className="flex flex-1 gap-1.5">
+                {prompts.map((_, part) => <span key={part} aria-hidden="true" className={`h-1 flex-1 rounded-full ${part <= step ? 'bg-accent-400' : 'bg-white/20'}`} />)}
               </div>
-              <span className="text-xs tabular-nums text-white/80" aria-hidden="true">{step + 1} de 3</span>
+              <span className="text-xs tabular-nums text-white/80" aria-hidden="true">{step + 1} de {prompts.length}</span>
             </div>
           </header>
 
-          <form ref={form} onSubmit={advance} className="flex min-h-0 flex-col">
-            <div className="grid gap-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
-              <p aria-live="polite" className="w-fit max-w-full wrap-anywhere rounded-2xl rounded-tl-sm bg-brand-50 px-4 py-3 text-sm leading-relaxed text-brand-900">{prompts[step]}</p>
+          <form ref={form} onSubmit={advance} className="flex min-h-0 flex-1 flex-col">
+            <div ref={conversation} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+              <div role="log" aria-label="Conversa com a PetPoint" className="grid gap-3">
+                {prompts.slice(0, step + 1).map((prompt, index) => (
+                  <div key={index} className="grid gap-2">
+                    <p className="max-w-[90%] justify-self-start wrap-anywhere rounded-2xl rounded-tl-sm bg-brand-50 px-4 py-3 text-sm leading-relaxed">{prompt}</p>
+                    {index < step && (
+                      <p className="max-w-[85%] justify-self-end wrap-anywhere rounded-2xl rounded-tr-sm bg-brand-900 px-4 py-2.5 text-sm leading-relaxed text-white">{answers[index]}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
 
-              {step === 0 && (
-                <div className="grid gap-3">
-                  <label className="grid gap-1 text-sm font-semibold">Seu nome
-                    <input value={responsavel} onChange={(event) => setResponsavel(event.target.value)} autoComplete="name" autoCapitalize="words" required maxLength={60} className={fieldStyle} />
-                  </label>
-                  <label className="grid gap-1 text-sm font-semibold">Nome do pet
-                    <input value={pet} onChange={(event) => setPet(event.target.value)} autoComplete="off" autoCapitalize="words" required maxLength={60} className={fieldStyle} />
-                  </label>
-                </div>
-              )}
-
-              {step === 1 && (
-                <fieldset className="grid gap-2">
-                  <legend className="sr-only">Área de atendimento</legend>
+              {step === 2 && (
+                <div aria-label="Área de atendimento" className="grid gap-2">
                   {areaIds.map((id) => {
                     const { label, description, icon: Icon } = areas[id];
                     return (
-                      <label key={id} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-brand-200 px-3 py-2 hover:bg-brand-50 has-checked:border-brand-700 has-checked:bg-brand-50">
+                      <button key={id} type="button" data-chat-choice onClick={() => chooseArea(id)} className="flex min-h-14 items-center gap-3 rounded-xl border border-brand-200 px-3 py-2 text-left hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
                         <Icon aria-hidden="true" className="size-5 shrink-0 text-brand-700" />
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm font-semibold">{label}</span>
                           <span className="block text-xs leading-snug text-brand-gray">{description}</span>
                         </span>
-                        <input type="radio" name="area-atendimento" value={id} checked={areaId === id} onChange={() => { setAreaId(id); setDetail(''); }} required className="size-4 shrink-0 accent-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700" />
-                      </label>
+                        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-brand-700" />
+                      </button>
                     );
                   })}
-                </fieldset>
-              )}
-
-              {step === 2 && (
-                <label className="grid gap-1 text-sm font-semibold">Sua resposta
-                  <textarea value={detail} onChange={(event) => setDetail(event.target.value)} required rows={3} maxLength={500} className={`${fieldStyle} resize-y`} />
-                </label>
+                </div>
               )}
             </div>
 
             <footer className="grid shrink-0 gap-2 border-t border-brand-100 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-4">
+              {step < 2 && (
+                <input key={step} aria-label={step === 0 ? 'Seu nome' : 'Nome do pet'} placeholder={step === 0 ? 'Digite seu nome' : 'Digite o nome do pet'} value={step === 0 ? responsavel : pet} onChange={(event) => (step === 0 ? setResponsavel : setPet)(event.target.value)} autoComplete={step === 0 ? 'name' : 'off'} autoCapitalize="words" required maxLength={60} className={fieldStyle} />
+              )}
+              {step === 3 && (
+                <textarea aria-label="Sua resposta" placeholder="Escreva aqui" value={detail} onChange={(event) => setDetail(event.target.value)} required rows={2} maxLength={500} className={`${fieldStyle} resize-none`} />
+              )}
               <div className="flex items-center gap-3">
                 {step > 0 && (
                   <button type="button" onClick={() => setStep(step - 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-700">
                     <ArrowLeft aria-hidden="true" className="size-4" />Voltar
                   </button>
                 )}
-                <button type="submit" disabled={!canContinue} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:bg-brand-200 disabled:text-brand-700">
-                  Continuar <ArrowRight aria-hidden="true" className="size-4" />
-                </button>
+                {step !== 2 && (
+                  <button type="submit" disabled={!canContinue} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-900 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:bg-brand-200 disabled:text-brand-700">
+                    {step === 3 ? 'Continuar' : 'Responder'} <ArrowRight aria-hidden="true" className="size-4" />
+                  </button>
+                )}
               </div>
-              {step === 2 && <p className="text-center text-xs text-brand-gray">Você envia a mensagem pela conversa no WhatsApp.</p>}
+              {step === 3 && <p className="text-center text-xs text-brand-gray">Você envia a mensagem pela conversa no WhatsApp.</p>}
             </footer>
           </form>
         </div>
