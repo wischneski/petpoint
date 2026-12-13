@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle, Phone } from 'lucide-react';
 import { getAllSpecialtySlugs, getSpecialtyBySlug } from '@/features/especialidades/data';
-import { clinicContact } from '@/features/services/contact';
+import { clinicContact, veterinaryOnCallPath } from '@/features/services/contact';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -201,6 +201,12 @@ export default async function EspecialidadePage({ params }: Props) {
         >
           {specialty.intro}
         </p>
+
+        {specialty.slug === 'urgencias-emergencias' && (
+          <Link href={veterinaryOnCallPath} className="mb-8 inline-flex min-h-11 items-center font-semibold text-brand-900 underline underline-offset-4">
+            Como acionar o plantão veterinário 24h
+          </Link>
+        )}
 
         {/* O que é */}
         <section id="artigo-o-que-e" className="mb-12">

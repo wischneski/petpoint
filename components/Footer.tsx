@@ -1,5 +1,6 @@
 import { MapPin, Clock, Phone } from 'lucide-react';
-import { clinicContact, petShopContact } from '@/features/services/contact';
+import { clinicContact, petShopContact, veterinaryOnCallPath } from '@/features/services/contact';
+import { petPointHours, petPointLocation } from '@/lib/petpoint-info';
 import { InstagramIcon } from './ui/InstagramIcon';
 
 export default function Footer() {
@@ -53,7 +54,7 @@ export default function Footer() {
             <ul className="space-y-4 text-white/50">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-accent-500 shrink-0" />
-                <span>R. Teresa Mariana de Jesus, 135<br />Centro, Morro da Fumaça - SC, 88830-000</span>
+                <span>{petPointLocation.street}<br />{petPointLocation.neighborhood}, {petPointLocation.city} - {petPointLocation.region}, {petPointLocation.postalCode}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-accent-500 shrink-0" />
@@ -76,8 +77,7 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-accent-500 shrink-0" />
                 <div>
-                  <p>Segunda a Sexta: 7:30h - 18:30h</p>
-                  <p>Sábado: 7:30h - 12h</p>
+                  {petPointHours.map((hours) => <p key={hours}>{hours}</p>)}
                 </div>
               </li>
             </ul>
@@ -100,6 +100,7 @@ export default function Footer() {
         <div className="text-center text-white/30 text-sm pt-8 border-t border-white/6">
           <nav aria-label="Informações institucionais" className="mb-3 flex flex-wrap justify-center gap-x-5 text-white/70">
             <a href="/sobre" className="inline-flex min-h-11 items-center hover:underline">Sobre</a>
+            <a href={veterinaryOnCallPath} className="inline-flex min-h-11 items-center hover:underline">Plantão veterinário 24h</a>
             <a href="/contato" className="inline-flex min-h-11 items-center hover:underline">Contato</a>
             <a href="/privacidade" className="inline-flex min-h-11 items-center hover:underline">Termos de uso e privacidade</a>
           </nav>

@@ -7,7 +7,8 @@ import SiteQuickActions from '@/components/SiteQuickActions';
 import { Navbar } from '@/components/Navbar';
 import PetPointWebMcp from '@/components/PetPointWebMcp';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
-import { clinicContact, petShopContact } from '@/features/services/contact';
+import { clinicContact, emergencyContactFAQ, petShopContact, veterinaryOnCallPath } from '@/features/services/contact';
+import { petPointCnpj, petPointLocation, petPointSchedule, siteOrigin } from '@/lib/petpoint-info';
 import { sitePreviewImage } from '@/lib/site-images';
 import './globals.css';
 
@@ -82,8 +83,8 @@ export const metadata: Metadata = {
   },
   other: {
     'geo.region': 'BR-SC',
-    'geo.placename': 'Morro da Fumaça',
-    'geo.position': '-28.6525571;-49.205784',
+    'geo.placename': petPointLocation.city,
+    'geo.position': `${petPointLocation.latitude};${petPointLocation.longitude}`,
   },
 };
 
@@ -110,8 +111,7 @@ const structuredData = {
       '@id': 'https://www.meupetpoint.com.br/#business',
       name: 'PetPoint Clínica Veterinária & Estética',
       alternateName: 'PetPoint',
-      description:
-        'Clínica veterinária de excelência em Morro da Fumaça/SC. Medicina de ponta, estética especializada e petshop premium com +14 anos de atuação.',
+      description: 'Clínica veterinária, petshop e banho e tosa em Morro da Fumaça, Santa Catarina.',
       image: 'https://www.meupetpoint.com.br/images/meta/og-image.webp',
       logo: {
         '@type': 'ImageObject',
@@ -119,8 +119,22 @@ const structuredData = {
       },
       url: 'https://www.meupetpoint.com.br',
       telephone: clinicContact.international,
+      taxID: petPointCnpj,
       contactPoint: [
         { '@type': 'ContactPoint', contactType: 'Clínica Veterinária', telephone: clinicContact.international },
+        {
+          '@type': 'ContactPoint',
+          contactType: 'Plantão veterinário de emergência 24h por telefone',
+          telephone: clinicContact.international,
+          description: 'Canal telefônico de emergência disponível 24 horas. Fora do horário comercial, o atendimento presencial é em sobreaviso, mediante acionamento e confirmação prévios.',
+          url: `${siteOrigin}${veterinaryOnCallPath}`,
+          hoursAvailable: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '00:00',
+            closes: '23:59',
+          },
+        },
         { '@type': 'ContactPoint', contactType: 'Pet Shop e Banho e Tosa', telephone: petShopContact.international },
       ],
       priceRange: '$$',
@@ -128,37 +142,29 @@ const structuredData = {
       slogan: 'Amor com Precisão',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'R. Teresa Mariana de Jesus, 135 - Centro',
-        addressLocality: 'Morro da Fumaça',
-        addressRegion: 'SC',
-        postalCode: '88830-000',
-        addressCountry: 'BR',
+        streetAddress: `${petPointLocation.street}, ${petPointLocation.neighborhood}`,
+        addressLocality: petPointLocation.city,
+        addressRegion: petPointLocation.region,
+        postalCode: petPointLocation.postalCode,
+        addressCountry: petPointLocation.country,
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: '-28.6525571',
-        longitude: '-49.205784',
+        latitude: petPointLocation.latitude,
+        longitude: petPointLocation.longitude,
       },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '07:30',
-          closes: '18:30',
-        },
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: 'Saturday',
-          opens: '07:30',
-          closes: '12:00',
-        },
-      ],
+      openingHoursSpecification: petPointSchedule.map(({ dayOfWeek, opens, closes }) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek,
+        opens,
+        closes,
+      })),
       employee: [
         { '@id': 'https://www.meupetpoint.com.br/#vinicius' },
         { '@id': 'https://www.meupetpoint.com.br/#larissa' },
       ],
       sameAs: ['https://instagram.com/petpointanimal'],
-      hasMap: 'https://www.google.com/maps/place/Pet+Point+Animal+%7C+Centro+Veterin%C3%A1rio+e+Petshop/@-28.6525571,-49.205784,17z/data=!4m14!1m7!3m6!1s0x95217b5243722259:0xd062d15b9cbcb65d!2sPet+Point+Animal+%7C+Centro+Veterin%C3%A1rio+e+Petshop!8m2!3d-28.6525571!4d-49.205784!16s%2Fg%2F11cm1jjl3n!3m5!1s0x95217b5243722259:0xd062d15b9cbcb65d!8m2!3d-28.6525571!4d-49.205784!16s%2Fg%2F11cm1jjl3n',
+      hasMap: petPointLocation.mapUrl,
       dateModified: '2026-06-01',
     },
 
@@ -234,10 +240,10 @@ const structuredData = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'A PetPoint atende emergências sem agendamento prévio?',
+          name: emergencyContactFAQ.question,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Sim. A PetPoint possui atendimento de urgências e emergências sem necessidade de agendamento prévio. Entre em contato pelo WhatsApp ${clinicContact.display} para orientação imediata.`,
+            text: emergencyContactFAQ.answer,
           },
         },
         {

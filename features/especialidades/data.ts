@@ -516,7 +516,7 @@ export const specialties: Specialty[] = [
     intro:
       'Algumas situações com pets não esperam o horário de consulta. Animal que parou de respirar direito, que foi atropelado, que ingeriu veneno ou que está convulsionando precisa de atendimento agora. A PetPoint tem equipe preparada para situações críticas.',
     whatIs:
-      'O atendimento de urgência e emergência veterinária é o suporte imediato a animais em situação crítica ou que precisam de avaliação rápida. É diferente do atendimento de rotina: não precisa de agendamento e o foco é estabilizar o animal e definir o que está acontecendo no menor tempo possível. A PetPoint orienta o tutor pelo WhatsApp antes mesmo de chegarem à clínica.',
+      'O atendimento de urgência e emergência veterinária é o suporte a animais em situação crítica ou que precisam de avaliação rápida. O foco é estabilizar o animal e identificar o problema. Fora do horário comercial, a PetPoint atende em sobreaviso, mediante acionamento prévio por telefone ou WhatsApp.',
     whenToSeek: [
       'O pet foi atropelado ou sofreu trauma físico grave',
       'Ele está com dificuldade para respirar ou respirando de forma diferente',
@@ -528,22 +528,22 @@ export const specialties: Specialty[] = [
       'Sangramento que não para',
     ],
     howWeDoIt:
-      `Quando o tutor entra em contato pelo WhatsApp ${clinicContact.display}, a equipe já orienta sobre o que fazer enquanto se desloca até a clínica. Na chegada, o pet é avaliado com prioridade. A equipe tem estrutura para estabilizar, examinar e iniciar o tratamento sem perda de tempo. Em casos que exigem procedimentos cirúrgicos de urgência, o Dr. Vinicius é acionado.`,
+      `Ligue ou envie uma mensagem pelo WhatsApp ${clinicContact.display} para orientar a chegada do pet. Fora do horário comercial, após confirmar o atendimento, o veterinário de plantão se desloca imediatamente até a clínica. Na chegada, o pet é avaliado com prioridade.`,
     faqs: [
       {
-        question: 'Preciso agendar para atendimento de urgência?',
+        question: 'Como aciono o plantão fora do horário comercial?',
         answer:
-          `Não. Urgências são atendidas sem agendamento. Entre em contato pelo WhatsApp ${clinicContact.display} para orientação imediata sobre o caso do seu pet.`,
+          `Ligue ou mande uma mensagem pelo WhatsApp ${clinicContact.display} e confirme o atendimento antes de ir à clínica.`,
       },
       {
         question: 'O que fazer enquanto levo o pet de urgência para a clínica?',
         answer:
-          'Mantenha o animal calmo e aquecido. Não tente dar remédio humano. Não force o animal a comer ou beber. Em caso de sangramento, faça pressão com um pano limpo. O mais importante é se deslocar rápido e avisar a clínica pelo WhatsApp antes de chegar.',
+          'Ligue para a equipe e siga as orientações de transporte para o caso do seu pet. Fora do horário comercial, confirme o atendimento antes de sair.',
       },
       {
         question: 'Meu pet ingeriu veneno. Devo esperar aparecer sintomas?',
         answer:
-          'Não. Intoxicações exigem atendimento imediato mesmo antes dos sintomas aparecerem. Quanto mais cedo o tratamento começar, melhores as chances de recuperação. Leve o pet agora e, se souber o que foi ingerido, leve a embalagem ou anote o nome.',
+          'Não espere os sintomas. Ligue imediatamente para pedir orientação e, se souber o que o pet ingeriu, informe o nome do produto à equipe.',
       },
       {
         question: 'A PetPoint tem UTI veterinária?',

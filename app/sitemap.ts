@@ -13,6 +13,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/features/guia/lib/mdx';
 import { getAllSpecialtySlugs } from '@/features/especialidades/data';
+import { veterinaryOnCallPath } from '@/features/services/contact';
 
 const BASE_URL = 'https://www.meupetpoint.com.br';
 type SitemapEntry = MetadataRoute.Sitemap[number];
@@ -58,6 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}/clinica-veterinaria`,
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}${veterinaryOnCallPath}`,
     },
     {
       url: `${BASE_URL}/banho-e-tosa`,

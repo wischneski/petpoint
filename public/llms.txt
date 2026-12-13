@@ -12,12 +12,13 @@
 - Odontologia Veterinária
 - Vacinação — calendário completo cães e gatos
 - Diagnóstico por Imagem: Raio-X Digital e Ultrassonografia
-- Atendimento de Urgência e Emergência (sem agendamento)
+- Atendimento de Urgência e Emergência. Fora do horário comercial, acione o plantão por telefone ou WhatsApp antes de ir à clínica.
 - Centro de Estética: Banho e Tosa com produtos Pelôncio
 - PetShop Premium: nutrição, farmácia veterinária e acessórios
 
 ## Páginas de serviços
 - [Clínica Veterinária](https://www.meupetpoint.com.br/clinica-veterinaria): Clínica geral, oncologia e cirurgia, odontologia, vacinação, diagnóstico por imagem, endoscopia, eletroquimioterapia e urgências
+- [Plantão veterinário 24h em sobreaviso](https://www.meupetpoint.com.br/plantao-veterinario-24h): Telefone e WhatsApp da clínica, horários do sobreaviso e emergências atendidas
 - [Pet Shop](https://www.meupetpoint.com.br/pet-shop)
 - [Banho e Tosa](https://www.meupetpoint.com.br/banho-e-tosa)
 

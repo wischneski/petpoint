@@ -19,10 +19,10 @@ export function Hero() {
             </div>
 
             <h1 className="mb-5 font-serif text-[clamp(1.875rem,9vw,2.5rem)] font-medium leading-[1.12] tracking-tight text-white sm:text-[3rem] lg:text-[clamp(2.125rem,3.7vw,3.5rem)]">
-              Petshop, Banho e tosa{' '}<br />
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-white to-gray-400">e Clínica Veterinária</span>{' '}<br />
+              Clínica Veterinária,{' '}<br />
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-white to-gray-400">Petshop e Banho e Tosa</span>{' '}<br />
               <span className="text-gray-300">em</span>{' '}
-              <span className="font-serif italic text-accent-500">Morro da Fumaça.</span>
+              <span className="font-serif italic text-accent-500">Morro da Fumaça</span>
             </h1>
 
             <p className="hero-sub mx-auto mb-6 max-w-sm text-base font-light leading-relaxed text-gray-300 sm:mb-8 sm:text-lg lg:mx-0">

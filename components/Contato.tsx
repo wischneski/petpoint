@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { clinicContact, clinicPricingWhatsapp, petShopContact, petShopPricingWhatsapp } from '@/features/services/contact';
+import { petPointLocation } from '@/lib/petpoint-info';
 import { Reveal } from './ui/Reveal';
 import { Phone, MapPin, Clock, MessageCircle, ArrowUpRight } from 'lucide-react';
 
@@ -78,7 +79,7 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
               <>
                 <iframe
                   title="Localização PetPoint"
-                  src="https://maps.google.com/maps?q=-28.6525571,-49.205784&hl=pt&z=17&output=embed"
+                  src={`https://maps.google.com/maps?q=${petPointLocation.latitude},${petPointLocation.longitude}&hl=pt&z=17&output=embed`}
                   width="100%"
                   height="380"
                   loading="lazy"
@@ -93,7 +94,7 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
                 <div className="text-center text-white/70">
                   <MapPin className="w-10 h-10 mx-auto mb-3 text-accent-400" />
                   <p className="font-medium">Clique para ver no mapa</p>
-                  <p className="text-sm opacity-60">R. Teresa Mariana de Jesus, 135</p>
+                  <p className="text-sm opacity-60">{petPointLocation.street}</p>
                 </div>
               </div>
             )}
@@ -136,7 +137,7 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
 
           <Reveal delay={300} width="100%">
             <a
-              href="https://www.google.com/maps/place/Pet+Point+Animal+%7C+Centro+Veterin%C3%A1rio+e+Petshop/@-28.6525571,-49.205784,17z/data=!4m14!1m7!3m6!1s0x95217b5243722259:0xd062d15b9cbcb65d!2sPet+Point+Animal+%7C+Centro+Veterin%C3%A1rio+e+Petshop!8m2!3d-28.6525571!4d-49.205784!16s%2Fg%2F11cm1jjl3n!3m5!1s0x95217b5243722259:0xd062d15b9cbcb65d!8m2!3d-28.6525571!4d-49.205784!16s%2Fg%2F11cm1jjl3n"
+              href={petPointLocation.mapUrl}
               target="_blank"
               rel="noreferrer"
               className="group relative flex flex-col justify-between p-5 rounded-2xl border border-white/8 bg-white/3 hover:bg-white/6 hover:border-accent-500/30 transition-all duration-500 overflow-hidden h-full cursor-pointer"
@@ -156,7 +157,7 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-col gap-0.5">
                     <span className="text-white/35 text-[10px] uppercase tracking-widest">Endereço</span>
-                    <span className="text-white font-semibold text-sm tracking-tight">R. Teresa Mariana de Jesus, 135</span>
+                    <span className="text-white font-semibold text-sm tracking-tight">{petPointLocation.street}</span>
                   </div>
                   <div className="h-px bg-white/6" />
                   <div className="flex flex-col gap-0.5">

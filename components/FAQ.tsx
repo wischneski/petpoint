@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Reveal } from './ui/Reveal';
-import { clinicContact, petShopContact } from '@/features/services/contact';
+import { emergencyContactFAQ, petShopContact } from '@/features/services/contact';
 
 interface FAQItem {
   question: string;
@@ -11,10 +11,7 @@ interface FAQItem {
 }
 
 const faqs: FAQItem[] = [
-  {
-    question: 'A PetPoint atende emergências sem agendamento prévio?',
-    answer: `Sim. A PetPoint possui atendimento de urgências e emergências sem necessidade de agendamento prévio. Entre em contato pelo WhatsApp ${clinicContact.display} para orientação imediata.`,
-  },
+  emergencyContactFAQ,
   {
     question: 'Quais animais são atendidos na clínica?',
     answer: 'Atendemos cães, gatos e pequenos animais em todas as especialidades: clínica geral, cirurgia de pequenos animais, oncologia, odontologia veterinária e vacinação.',

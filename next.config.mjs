@@ -10,11 +10,6 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/informacoes-legais',
-        destination: 'https://www.meupetpoint.com.br/privacidade',
-        permanent: true,
-      },
-      {
         source: '/:path*',
         has: [{ type: 'host', value: 'meupetpoint[.]com[.]br' }],
         destination: 'https://www.meupetpoint.com.br/:path*',

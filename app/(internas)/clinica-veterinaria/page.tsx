@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { specialties } from '@/features/especialidades/data';
-import { clinicContact } from '@/features/services/contact';
+import { clinicContact, veterinaryOnCallPath } from '@/features/services/contact';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.meupetpoint.com.br'),
@@ -81,6 +81,9 @@ export default function ClinicaVeterinariaPage() {
             Agendar consulta
             <ArrowRight aria-hidden="true" className="w-4 h-4" />
           </a>
+          <Link href={veterinaryOnCallPath} className="mt-3 flex min-h-11 w-fit items-center font-semibold text-white underline underline-offset-4">
+            Plantão veterinário 24h em sobreaviso
+          </Link>
         </div>
       </header>
 
