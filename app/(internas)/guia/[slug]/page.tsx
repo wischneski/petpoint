@@ -174,7 +174,9 @@ export default async function GuideArticlePage({ params }: Props) {
         <img
           src={post.coverImage.url}
           alt={post.coverImage.alt}
-          className="absolute inset-0 w-full h-full object-cover opacity-50"
+          width={post.coverImage.width}
+          height={post.coverImage.height}
+          className={`absolute inset-0 w-full h-full opacity-50 ${post.coverImage.height > post.coverImage.width ? 'object-contain object-right' : 'object-cover'}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/60 to-transparent" />
         <div className="relative container mx-auto px-6 h-full flex flex-col justify-end pb-12 z-10">

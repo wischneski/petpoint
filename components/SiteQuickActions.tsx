@@ -3,11 +3,12 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { BookOpen, CirclePlus, Scissors, ShoppingBag, Stethoscope } from 'lucide-react';
+import { petShopPath } from '@/features/services/contact';
 import AtendimentoChat from './AtendimentoChat';
 
 const shortcuts = [
   { href: '/clinica-veterinaria', label: 'Clínica', icon: Stethoscope },
-  { href: '/pet-shop', label: 'Pet Shop', icon: ShoppingBag },
+  { href: petShopPath, label: 'Pet Shop', icon: ShoppingBag },
   { href: '/banho-e-tosa', label: 'Banho e Tosa', icon: Scissors },
   { href: '/guia', label: 'Guia', icon: BookOpen },
 ];

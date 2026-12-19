@@ -7,6 +7,7 @@
 
 import { Activity, Scissors, ShoppingBag } from 'lucide-react';
 import { serviceImages } from '@/lib/site-images';
+import { petShopPath } from './contact';
 import type { ServicePillar } from './types';
 
 export const servicePillars: ServicePillar[] = [
@@ -30,7 +31,7 @@ export const servicePillars: ServicePillar[] = [
     slug: 'petshop-premium',
     title: 'PetShop Premium',
     description: 'Nutrição de alta performance, farmácia completa e acessórios selecionados para segurança e conforto.',
-    href: '/pet-shop',
+    href: petShopPath,
     image: serviceImages.petshop,
     icon: ShoppingBag,
   },

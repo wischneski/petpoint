@@ -4,8 +4,8 @@ import { petPointAddress, petPointHours, petPointPages, petPointServices, siteOr
 export const markdownContentType = 'text/markdown; charset=utf-8';
 export const homeDiscoveryLinks = '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"; hreflang="pt-BR"';
 
-const services = Object.entries(petPointServices)
-  .map(([slug, service]) => `- [${service.name}](${siteOrigin}/${slug}) — ${service.description}`);
+const services = Object.values(petPointServices)
+  .map((service) => `- [${service.name}](${siteOrigin}${service.path}) — ${service.description}`);
 
 const pages = Object.values(petPointPages).map(({ label, url }) => `- [${label}](${url})`);
 

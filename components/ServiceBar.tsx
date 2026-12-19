@@ -1,4 +1,5 @@
 import { Stethoscope, Scissors, ShoppingBag, ArrowUpRight } from 'lucide-react';
+import { petShopPath } from '@/features/services/contact';
 
 const items = [
   {
@@ -21,7 +22,7 @@ const items = [
     icon: ShoppingBag,
     label: 'Pet Shop',
     desc: 'Rações, acessórios e mais',
-    href: '/pet-shop',
+    href: petShopPath,
     accent: '#CF2E78',
     bg: 'rgba(207,46,120,0.12)',
   },

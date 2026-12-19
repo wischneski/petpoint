@@ -16,7 +16,7 @@ export const petPointServiceInfo = Object.fromEntries(serviceSlugs.map((area) =>
   return [area, {
     nome: service.name,
     descricao: service.description,
-    pagina: `${siteOrigin}/${area}`,
+    pagina: `${siteOrigin}${service.path}`,
     telefone: service.contact.display,
     whatsapp: service.contact.whatsapp,
     comoConsultarValores: service.pricingWhatsapp,

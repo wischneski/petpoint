@@ -13,7 +13,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/features/guia/lib/mdx';
 import { getAllSpecialtySlugs } from '@/features/especialidades/data';
-import { veterinaryOnCallPath } from '@/features/services/contact';
+import { petShopPath, veterinaryOnCallPath } from '@/features/services/contact';
 
 const BASE_URL = 'https://www.meupetpoint.com.br';
 type SitemapEntry = MetadataRoute.Sitemap[number];
@@ -70,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${BASE_URL}/images/services/estetica.webp`],
     },
     {
-      url: `${BASE_URL}/pet-shop`,
+      url: `${BASE_URL}${petShopPath}`,
       changeFrequency: 'monthly',
       priority: 0.8,
       images: [`${BASE_URL}/images/services/petshop.webp`],

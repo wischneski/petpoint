@@ -1,8 +1,9 @@
 import type { NavItem } from '@/types';
+import { petShopPath } from '@/features/services/contact';
 
 const navItems: NavItem[] = [
   { label: 'Clínica', href: '/clinica-veterinaria' },
-  { label: 'Pet shop', href: '/pet-shop' },
+  { label: 'Pet shop', href: petShopPath },
   { label: 'Banho e tosa', href: '/banho-e-tosa' },
   { label: 'Guia do tutor', href: '/guia' },
   { label: 'Sobre nós', href: '/sobre' },

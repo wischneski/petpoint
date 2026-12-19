@@ -2,6 +2,7 @@ import {
   clinicContact,
   clinicPricingWhatsapp,
   petShopContact,
+  petShopPath,
   petShopPricingWhatsapp,
 } from '@/features/services/contact';
 
@@ -38,18 +39,21 @@ export const petPointHours = petPointSchedule.map(({ label, opens, closes }) =>
 export const petPointServices = {
   'clinica-veterinaria': {
     name: 'Clínica Veterinária',
+    path: '/clinica-veterinaria',
     description: 'Consultas, vacinação, odontologia, oncologia, cirurgia, exames e atendimento de urgência.',
     contact: clinicContact,
     pricingWhatsapp: clinicPricingWhatsapp,
   },
   'pet-shop': {
     name: 'Pet Shop',
+    path: petShopPath,
     description: 'Alimentação, higiene, farmácia veterinária e acessórios para pets.',
     contact: petShopContact,
     pricingWhatsapp: petShopPricingWhatsapp,
   },
   'banho-e-tosa': {
     name: 'Banho e Tosa',
+    path: '/banho-e-tosa',
     description: 'Serviços de banho, tosa e cuidados com a pelagem.',
     contact: petShopContact,
     pricingWhatsapp: petShopPricingWhatsapp,

@@ -21,6 +21,7 @@
  */
 
 import type { GuidePostMeta } from '../types';
+import { petShopPath } from '@/features/services/contact';
 
 export const POSTS_META: GuidePostMeta[] = [
   {
@@ -125,7 +126,7 @@ export const POSTS_META: GuidePostMeta[] = [
   {
     title: 'Alimentação natural vs. Ração Premium: O veredito',
     slug: 'alimentacao-natural',
-    relatedService: { href: '/pet-shop', label: 'Conheça a linha de nutrição do Pet Shop' },
+    relatedService: { href: petShopPath, label: 'Conheça a linha de nutrição do Pet Shop' },
     date: '2025-07-05',
     author: 'Dr. Vinicius Wischneski',
     category: 'Nutrição',
@@ -179,10 +180,10 @@ export const POSTS_META: GuidePostMeta[] = [
     tags: ['novidades', 'equipe', 'oncologia', 'anestesia', 'dermatologia', 'endoscopia', 'eletroquimioterapia', 'morro da fumaça'],
     excerpt: 'A PetPoint amplia o corpo clínico e passa a oferecer oncologia veterinária, anestesia para pequenos animais, dermatologia veterinária, endoscopia e eletroquimioterapia, no mesmo endereço em Morro da Fumaça.',
     coverImage: {
-      url: '/images/guia/petpoint-nova-fase/nova-fase.png',
-      alt: 'Equipe da PetPoint reunida diante das prateleiras da farmácia veterinária em Morro da Fumaça',
-      width: 900,
-      height: 506,
+      url: '/images/guia/petpoint-nova-fase/nova-fase-melhor-clinica.webp',
+      alt: 'Equipe da PetPoint com o troféu Top de Mídia de melhor clínica veterinária em Morro da Fumaça, SC',
+      width: 287,
+      height: 305,
     },
     readingTime: 4,
     published: true,

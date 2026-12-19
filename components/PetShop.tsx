@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Reveal } from './ui/Reveal';
 import { ArrowRight } from 'lucide-react';
-import { petShopContact } from '@/features/services/contact';
+import { petShopContact, petShopPath } from '@/features/services/contact';
 import { catImage, dogImage } from '@/lib/site-images';
 
 interface CardProps {
@@ -64,12 +64,10 @@ export default function PetShop() {
           </Reveal>
           <Reveal delay={200}>
             <a
-              href={petShopContact.whatsapp}
-              target="_blank"
-              rel="noreferrer"
+              href={petShopPath}
               className="inline-flex items-center gap-2 text-white/50 hover:text-white text-sm font-medium transition-colors border-b border-white/20 pb-1 whitespace-nowrap"
             >
-              Ver todos os produtos <ArrowRight className="w-4 h-4" />
+              Conhecer o pet shop <ArrowRight className="w-4 h-4" />
             </a>
           </Reveal>
         </div>

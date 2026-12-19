@@ -10,6 +10,7 @@ function contactPhone(display: string) {
 
 export const clinicContact = contactPhone('(48) 99912-0084');
 export const petShopContact = contactPhone('(48) 99955-6555');
+export const petShopPath = '/pet-shop-morro-da-fumaca';
 export const veterinaryOnCallPath = '/plantao-veterinario-24h';
 
 export const emergencyContactFAQ = {

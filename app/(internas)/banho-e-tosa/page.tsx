@@ -2,7 +2,7 @@ import { serviceImages } from '@/lib/site-images';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle, Phone } from 'lucide-react';
-import { petShopContact } from '@/features/services/contact';
+import { petShopContact, petShopPath } from '@/features/services/contact';
 
 const CANONICAL_URL = 'https://www.meupetpoint.com.br/banho-e-tosa';
 
@@ -222,7 +222,7 @@ export default function EsteticaPage() {
             <ArrowLeft className="w-4 h-4" />
             Voltar para a página principal
           </Link>
-          <Link href="/pet-shop" className="inline-flex items-center gap-2 text-brand-gray hover:text-brand-black text-sm transition-colors">
+          <Link href={petShopPath} className="inline-flex items-center gap-2 text-brand-gray hover:text-brand-black text-sm transition-colors">
             Conheça o PetShop
             <ArrowRight className="w-4 h-4" />
           </Link>

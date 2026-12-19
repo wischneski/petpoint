@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { clinicContact, clinicPricingWhatsapp, petShopContact, petShopPricingWhatsapp } from '@/features/services/contact';
+import { clinicContact, clinicPricingWhatsapp, petShopContact, petShopPricingWhatsapp, veterinaryOnCallPath } from '@/features/services/contact';
 import { petPointLocation } from '@/lib/petpoint-info';
 import { Reveal } from './ui/Reveal';
 import { Phone, MapPin, Clock, MessageCircle, ArrowUpRight } from 'lucide-react';
@@ -175,47 +175,49 @@ function Contato({ standalone = false }: { standalone?: boolean }) {
           </Reveal>
 
           <Reveal delay={400} width="100%">
-            <a
-              href={clinicContact.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="group relative flex flex-col justify-between p-5 rounded-2xl border border-white/8 bg-white/3 hover:bg-white/6 hover:border-accent-500/30 transition-all duration-500 overflow-hidden h-full cursor-pointer"
-            >
+            <section className="relative flex flex-col gap-4 p-5 rounded-2xl border border-white/8 bg-white/3 overflow-hidden h-full">
               <span className="absolute top-0 left-5 right-5 h-px bg-linear-to-r from-transparent via-accent-500/50 to-transparent" />
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                  <div className="w-9 h-9 rounded-xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center group-hover:scale-110 group-hover:bg-accent-500/20 transition-all duration-300">
-                    <Clock className="w-4 h-4 text-accent-400" />
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-accent-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300" />
+              <div className="w-9 h-9 rounded-xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center">
+                <Clock aria-hidden="true" className="w-4 h-4 text-accent-400" />
+              </div>
+              <div>
+                <p className="text-white/60 text-[10px] font-bold uppercase tracking-[0.15em] mb-1">Horários</p>
+                <CardHeading className="font-serif text-xl text-white leading-tight">Atendimento presencial</CardHeading>
+              </div>
+              <dl className="divide-y divide-white/10 text-sm">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 py-2">
+                  <dt className="text-white/75">Segunda a sexta</dt>
+                  <dd className="font-semibold">7h30 às 18h30</dd>
                 </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 py-2">
+                  <dt className="text-white/75">Sábado</dt>
+                  <dd className="font-semibold">7h30 às 12h</dd>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 py-2">
+                  <dt className="text-white/75">Domingo</dt>
+                  <dd className="font-semibold">Sem expediente</dd>
+                </div>
+              </dl>
+              <div className="border-t border-white/10 pt-4 text-sm">
+                <p className="font-semibold text-white">Plantão Veterinário 24h em regime de sobreaviso</p>
+                <p className="mt-2 leading-relaxed text-white/75">
+                  Para emergências fora do horário presencial, inclusive aos domingos e feriados, ligue e confirme o atendimento antes de ir à clínica.
+                </p>
+                <a href={clinicContact.tel} className="inline-flex min-h-11 items-center gap-2 font-semibold text-accent-300 underline underline-offset-4 hover:text-white">
+                  <Phone aria-hidden="true" className="w-4 h-4 shrink-0" />
+                  {clinicContact.display}
+                </a>
                 <div>
-                  <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.15em] mb-1">Horários</p>
-                  <CardHeading className="font-serif text-xl text-white leading-tight">Atendimento</CardHeading>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/35 text-[10px] uppercase tracking-widest">Seg — Sex</span>
-                    <span className="text-white font-semibold text-sm">7:30h às 18:30h</span>
-                  </div>
-                  <div className="h-px bg-white/6" />
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/35 text-[10px] uppercase tracking-widest">Sábado</span>
-                    <span className="text-white font-semibold text-sm">7:30h às 12h</span>
-                  </div>
-                  <div className="h-px bg-white/6" />
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/35 text-[10px] uppercase tracking-widest">Domingo</span>
-                    <span className="text-white/40 font-medium text-base italic">Fechado</span>
-                  </div>
+                  <a href={veterinaryOnCallPath} className="inline-flex min-h-11 items-center font-semibold text-accent-300 underline underline-offset-4 hover:text-white">
+                    Como funciona o plantão
+                  </a>
                 </div>
               </div>
-              <div className="mt-4 flex items-center gap-2 text-accent-400 group-hover:text-accent-300 transition-colors">
-                <span className="text-xs font-bold uppercase tracking-widest">Agendar consulta</span>
-                <span className="text-sm group-hover:translate-x-0.5 transition-transform duration-200">→</span>
-              </div>
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(207,46,120,0.12) 0%, transparent 70%)' }} />
-            </a>
+              <a href={clinicContact.whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-300 hover:text-white">
+                Agendar consulta
+                <ArrowUpRight aria-hidden="true" className="w-4 h-4 shrink-0" />
+              </a>
+            </section>
           </Reveal>
 
         </div>

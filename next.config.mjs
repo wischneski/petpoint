@@ -10,6 +10,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/pet-shop',
+        destination: 'https://www.meupetpoint.com.br/pet-shop-morro-da-fumaca',
+        statusCode: 301,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'meupetpoint[.]com[.]br' }],
         destination: 'https://www.meupetpoint.com.br/:path*',
